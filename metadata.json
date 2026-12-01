@@ -1,0 +1,6 @@
+{
+  "name": "Studio 7 Barber",
+  "description": "Barbearia editorial de Felipe Camargo em Dom Pedrito, RS. Precisão, personalidade e atenção aos detalhes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

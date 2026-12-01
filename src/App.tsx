@@ -1,0 +1,128 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { CertificatesCarouselSection } from './components/CertificatesCarouselSection';
+import { ContinuousDiagonalLayer } from './components/ContinuousDiagonalLayer';
+import { HeroSection } from './components/HeroSection';
+import { LoadingScreen } from './components/LoadingScreen';
+import { LocationSection } from './components/LocationSection';
+import { ServiceEditorialSection } from './components/ServiceEditorialSection';
+import { shouldSkipLoadingIntro } from './utils/loadingSequence';
+import { STUDIO_ASSETS, STUDIO_COPY } from './utils/studioConfig';
+
+function readPrefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export default function App() {
+  const serviceWrapperRef = useRef<HTMLDivElement>(null);
+
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() =>
+    readPrefersReducedMotion(),
+  );
+
+  const [showLoading, setShowLoading] = useState<boolean>(() => {
+    if (typeof window === 'undefined') {
+      return false;
+    }
+    return !shouldSkipLoadingIntro({
+      prefersReducedMotion: readPrefersReducedMotion(),
+      search: window.location.search,
+    });
+  });
+
+  const [heroRevealed, setHeroRevealed] = useState<boolean>(() => !showLoading);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) {
+      return;
+    }
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+      if (event.matches) {
+        setShowLoading(false);
+        setHeroRevealed(true);
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  const handleCurtainExitStart = useCallback(() => {
+    setHeroRevealed(true);
+  }, []);
+
+  const handleLoadingComplete = useCallback(() => {
+    setShowLoading(false);
+    setHeroRevealed(true);
+  }, []);
+
+  return (
+    <div className="relative min-h-[100svh] bg-[#EFE8DC] text-[#171715]">
+      <HeroSection
+        isRevealed={heroRevealed}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Continuidade arquitetônica diagonal envolvendo Seção 02 e Seção 03 */}
+      <div ref={serviceWrapperRef} className="relative w-full">
+        <ContinuousDiagonalLayer containerRef={serviceWrapperRef} />
+
+        {/* Seção 02 — Cuidado em cada detalhe */}
+        <ServiceEditorialSection
+          id="cuidado-em-cada-detalhe"
+          testId="service-care-section"
+          surface="cream"
+          photoPosition="left"
+          showHeroDiagonalContinuation
+          label={STUDIO_COPY.serviceCare.label}
+          headlineLead={STUDIO_COPY.serviceCare.headlineLead}
+          headlineAccent={STUDIO_COPY.serviceCare.headlineAccent}
+          description={STUDIO_COPY.serviceCare.description}
+          photoSrc={STUDIO_ASSETS.serviceCarePhoto}
+          photoAlt={STUDIO_COPY.serviceCare.photoAlt}
+          photoWidth={1085}
+          photoHeight={1450}
+          objectPositionClass="object-[50%_40%]"
+          prefersReducedMotion={prefersReducedMotion}
+        />
+
+        {/* Seção 03 — Precisão no acabamento */}
+        <ServiceEditorialSection
+          id="precisao-no-acabamento"
+          testId="service-precision-section"
+          surface="espresso"
+          photoPosition="right"
+          label={STUDIO_COPY.servicePrecision.label}
+          headlineLead={STUDIO_COPY.servicePrecision.headlineLead}
+          headlineAccent={STUDIO_COPY.servicePrecision.headlineAccent}
+          description={STUDIO_COPY.servicePrecision.description}
+          photoSrc={STUDIO_ASSETS.servicePrecisionPhoto}
+          photoAlt={STUDIO_COPY.servicePrecision.photoAlt}
+          photoWidth={1064}
+          photoHeight={1478}
+          objectPositionClass="object-[50%_38%]"
+          prefersReducedMotion={prefersReducedMotion}
+        />
+      </div>
+
+      {/* Seção 04 — Formação e Certificados (carrossel editorial com foco central) */}
+      <CertificatesCarouselSection
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Seção 05 — Como Chegar (localização e vídeo do percurso até o pátio) */}
+      <LocationSection prefersReducedMotion={prefersReducedMotion} />
+
+      {showLoading && (
+        <LoadingScreen
+          onExitStart={handleCurtainExitStart}
+          onComplete={handleLoadingComplete}
+        />
+      )}
+    </div>
+  );
+}
