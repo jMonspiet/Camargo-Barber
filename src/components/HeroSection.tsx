@@ -6,10 +6,11 @@ import {
 import {
   BookingEditorialBlock,
   InstagramEditorialBlock,
-  MobileHeroDirections,
+  MobileHeroBookingCta,
 } from './HeroContent';
 import { HeroHeader } from './HeroHeader';
 import { HeroPortrait } from './HeroPortrait';
+import { HeroMobileBasePlane } from './MobileEditorialTransitions';
 
 interface HeroSectionProps {
   isRevealed: boolean;
@@ -28,7 +29,7 @@ export function HeroSection({
       id="hero-studio7"
       data-testid="hero-section"
       data-revealed={isRevealed ? 'true' : 'false'}
-      className="relative w-full overflow-x-clip bg-[#EFE8DC] lg:min-h-[100svh]"
+      className="relative w-full overflow-hidden bg-[#EFE8DC] lg:min-h-[100svh] lg:overflow-x-clip lg:overflow-y-visible"
     >
       {/* 1. Superfície geométrica Espresso (#29211D) com divisão diagonal contínua */}
       <motion.div
@@ -71,9 +72,9 @@ export function HeroSection({
         />
       </div>
 
-      {/* 3 & 4. Mobile: dois blocos editoriais compactos lado a lado. Desktop: convites assimétricos preservados */}
-      <main className="relative z-20 mx-auto w-full max-w-[1440px] px-4 pt-3 pb-9 min-[360px]:px-5 min-[360px]:pb-10 sm:px-8 sm:pt-5 sm:pb-12 lg:pointer-events-none lg:flex lg:h-[100svh] lg:flex-row lg:justify-between lg:px-12 lg:py-0 xl:px-16">
-        <MobileHeroDirections
+      {/* 3 & 4. Mobile: CTA único integrado à faixa marrom. Desktop: convites assimétricos preservados */}
+      <main className="pointer-events-none absolute inset-0 z-30 mx-auto w-full max-w-[1440px] overflow-hidden lg:static lg:flex lg:h-[100svh] lg:flex-row lg:justify-between lg:overflow-visible lg:px-12 lg:py-0 xl:px-16">
+        <MobileHeroBookingCta
           isRevealed={isRevealed}
           prefersReducedMotion={prefersReducedMotion}
         />
@@ -92,6 +93,11 @@ export function HeroSection({
           />
         </div>
       </main>
+
+      <HeroMobileBasePlane
+        isRevealed={isRevealed}
+        prefersReducedMotion={prefersReducedMotion}
+      />
     </section>
   );
 }

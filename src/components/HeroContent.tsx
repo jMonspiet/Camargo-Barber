@@ -1,4 +1,10 @@
-import { ArrowUpRight } from 'lucide-react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from 'react';
 import { motion } from 'motion/react';
 import {
   EDITORIAL_EASE,
@@ -11,6 +17,10 @@ import {
   STUDIO_LINKS,
 } from '../utils/studioConfig';
 import {
+  AnimatedScissorsIcon,
+  type ScissorsAnimationMode,
+} from './AnimatedScissorsIcon';
+import {
   BookingEditorialLink,
   InstagramEditorialLink,
 } from './HeroButtons';
@@ -20,19 +30,85 @@ interface EditorialAreaProps {
   prefersReducedMotion: boolean;
 }
 
-export function MobileHeroDirections({
+export function MobileHeroBookingCta({
   isRevealed,
   prefersReducedMotion,
 }: EditorialAreaProps) {
+  const [isMouseHovered, setIsMouseHovered] = useState(false);
+  const [isSnipping, setIsSnipping] = useState(false);
+  const [snipKey, setSnipKey] = useState(0);
+  const snipTimerRef = useRef<number | null>(null);
+
+  const lastTouchTimeRef = useRef<number>(0);
+
+  useEffect(() => {
+    return () => {
+      if (snipTimerRef.current !== null) {
+        window.clearTimeout(snipTimerRef.current);
+      }
+    };
+  }, []);
+
+  const triggerSingleSnip = useCallback(() => {
+    if (prefersReducedMotion) return;
+    if (snipTimerRef.current !== null) {
+      window.clearTimeout(snipTimerRef.current);
+    }
+    setSnipKey((prev) => prev + 1);
+    setIsSnipping(true);
+    snipTimerRef.current = window.setTimeout(() => {
+      setIsSnipping(false);
+      snipTimerRef.current = null;
+    }, 460);
+  }, [prefersReducedMotion]);
+
+  const handleMouseEnter = () => {
+    if (prefersReducedMotion) return;
+    // Evita hover fantasma disparado após toque em telas touch
+    if (Date.now() - lastTouchTimeRef.current < 700) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
+      return;
+    }
+    setIsMouseHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsMouseHovered(false);
+  };
+
+  const handlePointerDown = (event: PointerEvent<HTMLAnchorElement>) => {
+    if (event.pointerType !== 'mouse') {
+      lastTouchTimeRef.current = Date.now();
+      setIsMouseHovered(false);
+      triggerSingleSnip();
+    }
+  };
+
+  const handleClick = () => {
+    if (!isSnipping) {
+      triggerSingleSnip();
+    }
+  };
+
+  const scissorsMode: ScissorsAnimationMode = isSnipping
+    ? 'snip'
+    : isMouseHovered
+      ? 'hover'
+      : 'idle';
+
   const initialState = prefersReducedMotion
     ? { opacity: 1, y: 0 }
-    : { opacity: 0, y: 18 };
+    : { opacity: 0, y: 16 };
   const targetState = isRevealed ? { opacity: 1, y: 0 } : initialState;
 
   return (
     <motion.div
-      data-testid="hero-mobile-directions"
-      className="lg:hidden w-full will-change-transform"
+      data-testid="hero-mobile-booking-cta"
+      className="pointer-events-auto absolute top-[35.5%] left-4 z-30 lg:hidden min-[360px]:top-[37%] min-[360px]:left-6 sm:top-[38.5%] sm:left-10 will-change-transform"
       initial={initialState}
       animate={targetState}
       transition={{
@@ -43,83 +119,30 @@ export function MobileHeroDirections({
         ease: EDITORIAL_EASE,
       }}
     >
-      <div className="grid grid-cols-2 items-stretch divide-x divide-[#29211D]/16">
-        {/* Bloco esquerdo — Agendamento */}
-        <div
-          data-testid="hero-mobile-booking"
-          className="flex flex-col justify-between pr-3 min-[360px]:pr-4 sm:pr-7"
-        >
-          <div>
-            <span className="block font-sans text-[10px] min-[360px]:text-[11px] font-medium uppercase tracking-[0.08em] text-[#40342C]/75">
-              {STUDIO_COPY.mobileDirections.booking.label}
-            </span>
-
-            <h1 className="mt-1.5 font-serif text-[17.5px] min-[360px]:text-[19.5px] min-[410px]:text-[21.5px] sm:text-[26px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#171715]">
-              {STUDIO_COPY.mobileDirections.booking.title}
-            </h1>
-
-            <p className="mt-2 font-sans text-[12.5px] min-[360px]:text-[13px] sm:text-[14.5px] font-normal leading-[1.45] text-[#40342C]">
-              {STUDIO_COPY.mobileDirections.booking.description}
-            </p>
-          </div>
-
-          <div className="mt-2.5 pt-1">
-            <a
-              href={STUDIO_LINKS.booking}
-              data-testid="hero-mobile-booking-link"
-              {...EXTERNAL_LINK_ATTRS}
-              className="group inline-flex min-h-[44px] items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A805D]"
-            >
-              <span className="inline-flex items-center gap-1.5 border-b border-[#171715]/35 pb-1 font-sans text-[13px] min-[360px]:text-[13.5px] sm:text-[14px] font-medium tracking-normal text-[#171715] whitespace-nowrap transition-colors duration-200 group-hover:border-[#9A805D] group-hover:text-[#40342C]">
-                <span>{STUDIO_COPY.mobileDirections.booking.cta}</span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 shrink-0 text-[#9A805D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  strokeWidth={1.75}
-                />
-              </span>
-            </a>
-          </div>
-        </div>
-
-        {/* Bloco direito — Instagram */}
-        <div
-          data-testid="hero-mobile-instagram"
-          className="flex flex-col justify-between pl-3 min-[360px]:pl-4 sm:pl-7"
-        >
-          <div>
-            <span className="block font-sans text-[10px] min-[360px]:text-[11px] font-medium uppercase tracking-[0.08em] text-[#40342C]/75">
-              {STUDIO_COPY.mobileDirections.instagram.label}
-            </span>
-
-            <h2 className="mt-1.5 font-serif text-[17.5px] min-[360px]:text-[19.5px] min-[410px]:text-[21.5px] sm:text-[26px] font-medium leading-[1.12] tracking-[-0.02em] text-[#171715]">
-              {STUDIO_COPY.mobileDirections.instagram.title}
-            </h2>
-
-            <p className="mt-2 font-sans text-[12.5px] min-[360px]:text-[13px] sm:text-[14.5px] font-normal leading-[1.45] text-[#40342C]">
-              {STUDIO_COPY.mobileDirections.instagram.description}
-            </p>
-          </div>
-
-          <div className="mt-2.5 pt-1">
-            <a
-              href={STUDIO_LINKS.instagram}
-              data-testid="hero-mobile-instagram-link"
-              {...EXTERNAL_LINK_ATTRS}
-              className="group inline-flex min-h-[44px] items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A805D]"
-            >
-              <span className="inline-flex items-center gap-1.5 border-b border-[#171715]/35 pb-1 font-sans text-[13px] min-[360px]:text-[13.5px] sm:text-[14px] font-medium tracking-normal text-[#171715] whitespace-nowrap transition-colors duration-200 group-hover:border-[#9A805D] group-hover:text-[#40342C]">
-                <span>{STUDIO_COPY.mobileDirections.instagram.cta}</span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 shrink-0 text-[#9A805D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  strokeWidth={1.75}
-                />
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <h1 className="sr-only">
+        {STUDIO_COPY.brandName} — {STUDIO_COPY.personName}
+      </h1>
+      <a
+        href={STUDIO_LINKS.booking}
+        data-testid="hero-mobile-booking-link"
+        {...EXTERNAL_LINK_ATTRS}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onPointerDown={handlePointerDown}
+        onClick={handleClick}
+        className="group inline-flex min-h-[44px] flex-col items-center justify-center gap-2 bg-transparent py-1.5 font-sans text-center text-[#EFE8DC] whitespace-nowrap select-none transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#F5EFE6] active:text-[#F5EFE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EFE8DC] min-[360px]:gap-2.5"
+      >
+        <span className="text-[13.5px] font-medium leading-[1.2] tracking-[0.01em] text-current min-[360px]:text-[14.5px] sm:text-[15.5px]">
+          {STUDIO_COPY.booking.cta}
+        </span>
+        <AnimatedScissorsIcon
+          mode={scissorsMode}
+          snipKey={snipKey}
+          prefersReducedMotion={prefersReducedMotion}
+          size={38}
+          className="shrink-0 text-current"
+        />
+      </a>
     </motion.div>
   );
 }

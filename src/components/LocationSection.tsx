@@ -175,7 +175,7 @@ export function LocationSection({
       data-video-playing={isPlaying ? 'true' : 'false'}
       data-video-muted={isMuted ? 'true' : 'false'}
       data-video-user-paused={userPaused ? 'true' : 'false'}
-      className="relative w-full overflow-x-clip bg-[#29211D] py-14 text-[#F5EFE6] sm:py-20 lg:py-28 xl:py-32"
+      className="relative w-full overflow-x-clip bg-[#29211D] pt-3 pb-14 text-[#F5EFE6] sm:pt-5 sm:pb-16 lg:py-28 xl:py-32"
     >
       {/* Nuance sutil em Marrom Profundo harmonizando com a identidade da página */}
       <div
@@ -188,7 +188,7 @@ export function LocationSection({
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1140px] px-5 min-[360px]:px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-y-10 sm:gap-y-12 lg:grid-cols-[minmax(0,500px)_auto] lg:justify-center lg:gap-x-14 xl:grid-cols-[minmax(0,530px)_auto] xl:gap-x-20">
+        <div className="grid grid-cols-1 items-center gap-y-8 sm:gap-y-10 lg:grid-cols-[minmax(0,500px)_auto] lg:justify-center lg:gap-x-14 lg:gap-y-0 xl:grid-cols-[minmax(0,530px)_auto] xl:gap-x-20">
           {/* Coluna Esquerda — Informações e endereço */}
           <div
             data-testid="location-info-column"

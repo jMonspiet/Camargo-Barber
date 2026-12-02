@@ -4,6 +4,10 @@ import { ContinuousDiagonalLayer } from './components/ContinuousDiagonalLayer';
 import { HeroSection } from './components/HeroSection';
 import { LoadingScreen } from './components/LoadingScreen';
 import { LocationSection } from './components/LocationSection';
+import {
+  MobileDiagonalSeam,
+  MobileHeroTransitionBand,
+} from './components/MobileEditorialTransitions';
 import { ServiceEditorialSection } from './components/ServiceEditorialSection';
 import { shouldSkipLoadingIntro } from './utils/loadingSequence';
 import { STUDIO_ASSETS, STUDIO_COPY } from './utils/studioConfig';
@@ -67,6 +71,12 @@ export default function App() {
         prefersReducedMotion={prefersReducedMotion}
       />
 
+      {/* Faixa editorial de assinatura + corte diagonal conectando Hero à Seção 02 (apenas mobile) */}
+      <MobileHeroTransitionBand
+        isRevealed={heroRevealed}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
       {/* Continuidade arquitetônica diagonal envolvendo Seção 02 e Seção 03 */}
       <div ref={serviceWrapperRef} className="relative w-full">
         <ContinuousDiagonalLayer containerRef={serviceWrapperRef} />
@@ -109,8 +119,24 @@ export default function App() {
         />
       </div>
 
+      {/* Transição diagonal Espresso -> Cream para Formação e Certificados (apenas mobile) */}
+      <MobileDiagonalSeam
+        fromSurface="espresso"
+        toSurface="cream"
+        direction="down-right"
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
       {/* Seção 04 — Formação e Certificados (carrossel editorial com foco central) */}
       <CertificatesCarouselSection
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Transição diagonal Cream -> Espresso para Como Chegar (apenas mobile) */}
+      <MobileDiagonalSeam
+        fromSurface="cream"
+        toSurface="espresso"
+        direction="up-right"
         prefersReducedMotion={prefersReducedMotion}
       />
 

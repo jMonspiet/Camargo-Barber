@@ -4,6 +4,8 @@ import {
   EDITORIAL_EASE,
   SCROLL_REVEAL_PARAMS,
 } from '../utils/loadingSequence';
+import { useIsDesktop } from '../utils/useIsDesktop';
+import { MobileDiagonalSeam } from './MobileEditorialTransitions';
 
 interface ServiceEditorialSectionProps {
   id: string;
@@ -41,6 +43,7 @@ export function ServiceEditorialSection({
   prefersReducedMotion,
 }: ServiceEditorialSectionProps) {
   const [hasError, setHasError] = useState(false);
+  const isDesktop = useIsDesktop();
 
   const isEspresso = surface === 'espresso';
   const isPhotoRight = photoPosition === 'right';
@@ -140,32 +143,40 @@ export function ServiceEditorialSection({
         />
       )}
 
-      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 py-14 min-[360px]:px-6 sm:px-10 sm:py-20 lg:px-14 lg:py-36 xl:px-16 xl:py-40">
+      <div
+        className={`relative z-10 mx-auto w-full max-w-[1380px] px-5 min-[360px]:px-6 sm:px-10 lg:px-14 lg:py-36 xl:px-16 xl:py-40 ${
+          showHeroDiagonalContinuation
+            ? 'pt-3.5 pb-6 sm:pt-5 sm:pb-9'
+            : 'pt-4 pb-7 sm:pt-5 sm:pb-10'
+        }`}
+      >
         {/* Desktop: 50% esquerda / 50% direita com texto alinhado ao centro vertical da foto
-            Mobile: 1. Identificação -> 2. Fotografia -> 3. Headline -> 4. Descrição */}
+            Mobile: 1. Fotografia -> 2. Headline -> 3. Descrição */}
         <div
-          className={`grid grid-cols-1 gap-y-6 sm:gap-y-7 lg:grid-rows-[auto_auto] lg:items-center lg:gap-y-6 ${gridTrackClass}`}
+          className={`grid grid-cols-1 gap-y-4 sm:gap-y-5 lg:grid-rows-[auto_auto] lg:items-center lg:gap-y-6 ${gridTrackClass}`}
         >
-          {/* 1. Identificação discreta */}
-          <motion.div
-            className={`${labelColClass} will-change-transform`}
-            initial={labelInitial}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewportConfig}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.75,
-              delay: prefersReducedMotion
-                ? 0
-                : SCROLL_REVEAL_PARAMS.labelDelayS,
-              ease: EDITORIAL_EASE,
-            }}
-          >
-            <p
-              className={`font-sans text-[clamp(0.8125rem,0.9vw,0.875rem)] font-medium tracking-[0.06em] ${labelClass}`}
+          {/* 1. Identificação discreta (somente desktop >= 1024px) */}
+          {isDesktop && (
+            <motion.div
+              className={`${labelColClass} will-change-transform`}
+              initial={labelInitial}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewportConfig}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.75,
+                delay: prefersReducedMotion
+                  ? 0
+                  : SCROLL_REVEAL_PARAMS.labelDelayS,
+                ease: EDITORIAL_EASE,
+              }}
             >
-              {label}
-            </p>
-          </motion.div>
+              <p
+                className={`font-sans text-[clamp(0.8125rem,0.9vw,0.875rem)] font-medium tracking-[0.06em] ${labelClass}`}
+              >
+                {label}
+              </p>
+            </motion.div>
+          )}
 
           {/* 2. Wrapper externo com overflow visível exclusivo para entrada no scroll */}
           <motion.figure
@@ -257,9 +268,11 @@ export function ServiceEditorialSection({
 
       {/* Continuidade diagonal discreta para mobile (< 1024px) na transição Creme -> Espresso */}
       {showHeroDiagonalContinuation && (
-        <div
-          aria-hidden="true"
-          className="studio7-mobile-diagonal-seam pointer-events-none block h-8 w-full bg-[#29211D] lg:hidden"
+        <MobileDiagonalSeam
+          fromSurface="cream"
+          toSurface="espresso"
+          direction="up-right"
+          prefersReducedMotion={prefersReducedMotion}
         />
       )}
     </section>

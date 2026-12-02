@@ -36,20 +36,6 @@ export const STUDIO_COPY = {
       'Acompanhe os cortes, os resultados e os bastidores do Studio 7.',
     cta: 'Acompanhar no Instagram',
   },
-  mobileDirections: {
-    booking: {
-      label: 'AGENDAMENTO',
-      title: 'Agendar horário',
-      description: 'Escolha seu próximo horário.',
-      cta: 'Agendar',
-    },
-    instagram: {
-      label: 'INSTAGRAM',
-      title: 'Acompanhar',
-      description: 'Cortes, resultados e bastidores.',
-      cta: 'Ver perfil',
-    },
-  },
   serviceCare: {
     label: 'CUIDADO E ATENÇÃO',
     headlineLead: 'O cuidado está',

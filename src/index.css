@@ -43,12 +43,18 @@
 
 /* Geometria diagonal arquitetônica para a superfície Espresso (#29211D) */
 .studio7-diagonal-espresso {
-  clip-path: polygon(0 128px, 100% 66px, 100% 402px, 0 502px);
+  clip-path: polygon(0 114px, 100% 58px, 100% calc(100% - 94px), 0 calc(100% - 178px));
+}
+
+@media (min-width: 360px) and (max-width: 639px) {
+  .studio7-diagonal-espresso {
+    clip-path: polygon(0 122px, 100% 62px, 100% calc(100% - 96px), 0 calc(100% - 188px));
+  }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .studio7-diagonal-espresso {
-    clip-path: polygon(0 156px, 100% 86px, 100% 486px, 0 604px);
+    clip-path: polygon(0 144px, 100% 74px, 100% calc(100% - 108px), 0 calc(100% - 210px));
   }
 }
 
@@ -99,10 +105,6 @@
       0 16px 32px -12px rgba(0, 0, 0, 0.34);
     filter: brightness(1.03) contrast(1.02);
   }
-}
-
-.studio7-mobile-diagonal-seam {
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

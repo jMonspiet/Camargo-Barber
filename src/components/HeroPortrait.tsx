@@ -37,7 +37,7 @@ export function HeroPortrait({
     <figure className="relative z-10 flex w-full justify-center pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:w-auto lg:-translate-x-1/2">
       <motion.div
         data-testid="hero-portrait"
-        className="relative flex justify-center will-change-transform origin-bottom"
+        className="relative flex translate-x-[14vw] justify-center will-change-transform origin-bottom min-[390px]:translate-x-[15vw] sm:translate-x-[11vw] lg:translate-x-0"
         initial={portraitInitial}
         animate={portraitTarget}
         transition={{
@@ -51,7 +51,7 @@ export function HeroPortrait({
         }}
       >
         {hasError ? (
-          <div className="flex h-[460px] w-[340px] flex-col items-center justify-center bg-[#29211D] px-8 text-center lg:h-[720px] lg:w-[480px]">
+          <div className="flex h-[clamp(420px,124vw,520px)] w-[340px] flex-col items-center justify-center bg-[#29211D] px-8 text-center sm:h-[550px] lg:h-[720px] lg:w-[480px]">
             <span className="font-serif text-3xl font-medium italic text-[#F5EFE6]">
               {STUDIO_COPY.personName}
             </span>
@@ -66,12 +66,12 @@ export function HeroPortrait({
             fetchPriority="high"
             referrerPolicy="no-referrer"
             onError={() => setHasError(true)}
-            className="h-[460px] w-auto max-w-none object-contain object-bottom select-none sm:h-[540px] lg:h-[85svh] xl:h-[90svh]"
+            className="h-[clamp(420px,124vw,520px)] w-auto max-w-none object-contain object-bottom select-none sm:h-[550px] lg:h-[85svh] xl:h-[90svh]"
           />
         )}
 
         <motion.figcaption
-          className="absolute bottom-5 left-[54%] -translate-x-1/2 whitespace-nowrap font-serif text-[17px] font-medium italic tracking-[0.01em] text-[#F5EFE6]/88 lg:bottom-7 lg:text-[19px]"
+          className="hidden lg:block absolute bottom-[88px] left-[53%] -translate-x-1/2 whitespace-nowrap font-serif text-[16px] font-medium italic tracking-[0.01em] text-[#F5EFE6]/90 min-[360px]:bottom-[98px] min-[360px]:text-[17px] sm:bottom-[108px] lg:bottom-7 lg:left-[54%] lg:text-[19px]"
           style={{ textShadow: '0 1px 10px rgba(23, 23, 21, 0.5)' }}
           initial={captionInitial}
           animate={captionTarget}

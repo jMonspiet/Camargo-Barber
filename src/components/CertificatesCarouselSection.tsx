@@ -23,6 +23,7 @@ import {
   shouldPauseAutoplay,
 } from '../utils/carouselMath';
 import { EDITORIAL_EASE, SCROLL_REVEAL_PARAMS } from '../utils/loadingSequence';
+import { useIsDesktop } from '../utils/useIsDesktop';
 import {
   STUDIO_CERTIFICATES,
   STUDIO_COPY,
@@ -36,6 +37,7 @@ interface CertificatesCarouselSectionProps {
 export function CertificatesCarouselSection({
   prefersReducedMotion,
 }: CertificatesCarouselSectionProps) {
+  const isDesktop = useIsDesktop();
   const items = STUDIO_CERTIFICATES;
   const total = items.length;
 
@@ -325,37 +327,39 @@ export function CertificatesCarouselSection({
       aria-label="Formação e certificados do Studio 7 Barber"
       data-active-logical-index={normalizeLogicalIndex(virtualIndex, total)}
       data-autoplay-paused={isAutoplayPaused ? 'true' : 'false'}
-      className="relative w-full overflow-x-clip bg-[#EFE8DC] py-14 text-[#171715] sm:py-20 lg:py-28 xl:py-32"
+      className="relative w-full overflow-x-clip bg-[#EFE8DC] pt-3 pb-7 text-[#171715] sm:pt-5 sm:pb-10 lg:py-28 xl:py-32"
     >
       <div className="mx-auto w-full max-w-[1440px]">
-        <div className="grid grid-cols-1 gap-y-8 sm:gap-y-10 lg:grid-cols-[minmax(0,365px)_minmax(0,1fr)] lg:items-center lg:gap-x-8 lg:gap-y-0 xl:grid-cols-[minmax(0,445px)_minmax(0,1fr)] xl:gap-x-12">
+        <div className="grid grid-cols-1 gap-y-6 sm:gap-y-8 lg:grid-cols-[minmax(0,365px)_minmax(0,1fr)] lg:items-center lg:gap-x-8 lg:gap-y-0 xl:grid-cols-[minmax(0,445px)_minmax(0,1fr)] xl:gap-x-12">
           {/* Coluna Esquerda — Texto fixo alinhado verticalmente ao centro */}
           <div
             data-testid="certificates-copy-column"
             className="px-5 min-[360px]:px-6 sm:px-10 lg:pl-12 lg:pr-2 xl:pl-16 xl:pr-4"
           >
-            <motion.p
-              className="font-sans text-[clamp(0.8125rem,0.9vw,0.875rem)] font-medium tracking-[0.06em] text-[#40342C]/80 will-change-transform"
-              initial={
-                prefersReducedMotion
-                  ? { opacity: 1, y: 0 }
-                  : { opacity: 0, y: SCROLL_REVEAL_PARAMS.labelOffsetY }
-              }
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewportConfig}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.75,
-                delay: prefersReducedMotion
-                  ? 0
-                  : SCROLL_REVEAL_PARAMS.labelDelayS,
-                ease: EDITORIAL_EASE,
-              }}
-            >
-              {STUDIO_COPY.certificates.label}
-            </motion.p>
+            {isDesktop && (
+              <motion.p
+                className="font-sans text-[clamp(0.8125rem,0.9vw,0.875rem)] font-medium tracking-[0.06em] text-[#40342C]/80 will-change-transform"
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: SCROLL_REVEAL_PARAMS.labelOffsetY }
+                }
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={viewportConfig}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.75,
+                  delay: prefersReducedMotion
+                    ? 0
+                    : SCROLL_REVEAL_PARAMS.labelDelayS,
+                  ease: EDITORIAL_EASE,
+                }}
+              >
+                {STUDIO_COPY.certificates.label}
+              </motion.p>
+            )}
 
             <motion.h2
-              className="mt-3.5 font-serif text-[clamp(1.85rem,7.8vw,2.35rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#171715] text-balance will-change-transform lg:mt-4 lg:text-[clamp(2rem,2.75vw,3.1rem)] lg:leading-[1.04]"
+              className="mt-0 font-serif text-[clamp(1.85rem,7.8vw,2.35rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#171715] text-balance will-change-transform lg:mt-4 lg:text-[clamp(2rem,2.75vw,3.1rem)] lg:leading-[1.04]"
               initial={
                 prefersReducedMotion
                   ? { opacity: 1, y: 0 }
