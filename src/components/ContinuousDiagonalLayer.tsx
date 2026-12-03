@@ -1,5 +1,4 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { computeContinuousDiagonalPath } from '../utils/loadingSequence';
 
 interface ContinuousDiagonalLayerProps {
   containerRef: RefObject<HTMLDivElement | null>;
@@ -77,22 +76,12 @@ export function ContinuousDiagonalLayer({
     };
   }, [containerRef, section2Selector, section3Selector]);
 
-  const path = computeContinuousDiagonalPath(metrics);
-  const { width, totalHeight, section2Height, startX, bounceY, seamX, bottomX } =
-    path;
-
-  // Vetor perpendicular à diagonal inferior para um degradê contínuo de iluminação/profundidade
-  const diagOriginX = path.bouncesInSection2 ? width : seamX;
-  const diagOriginY = path.bouncesInSection2 ? bounceY : section2Height;
-  const diagDx = bottomX - diagOriginX;
-  const diagDy = Math.max(totalHeight - diagOriginY, 1);
-  const diagLen = Math.hypot(diagDx, diagDy) || 1;
-  // Normal unitária apontando para a direita/baixo (interior do plano escuro)
-  const normalX = diagDy / diagLen;
-  const normalY = -diagDx / diagLen;
-  const featherDistance = Math.min(Math.max(width * 0.24, 220), 380);
-  const gradX2 = diagOriginX + normalX * featherDistance;
-  const gradY2 = diagOriginY + normalY * featherDistance;
+  const width = Math.max(metrics.width, 1);
+  const section2Height = Math.max(metrics.section2Height, 1);
+  const section3Height = Math.max(metrics.section3Height, 1);
+  const totalHeight = section2Height + section3Height;
+  const seamHeight = Math.min(Math.max(Math.round(width * 0.065), 72), 96);
+  const seamStartY = Math.max(section2Height - seamHeight, 0);
 
   return (
     <div
@@ -107,31 +96,10 @@ export function ContinuousDiagonalLayer({
         preserveAspectRatio="none"
         className="block h-full w-full"
       >
-        <defs>
-          <radialGradient id="studio7-sec3-warmth" cx="32%" cy="56%" r="36%">
-            <stop offset="0%" stopColor="#40342C" stopOpacity="0.44" />
-            <stop offset="100%" stopColor="#40342C" stopOpacity="0" />
-          </radialGradient>
-
-          <linearGradient
-            id="studio7-brown-diagonal-gradient"
-            gradientUnits="userSpaceOnUse"
-            x1={diagOriginX}
-            y1={diagOriginY}
-            x2={gradX2}
-            y2={gradY2}
-          >
-            <stop offset="0%" stopColor="#29211D" stopOpacity="1" />
-            <stop offset="35%" stopColor="#261E1A" stopOpacity="1" />
-            <stop offset="70%" stopColor="#231B17" stopOpacity="1" />
-            <stop offset="100%" stopColor="#211A16" stopOpacity="1" />
-          </linearGradient>
-        </defs>
-
-        {/* Base da Seção 02 — Creme (#EFE8DC) */}
+        {/* Base da seção Cuidado em cada detalhe — Creme sólido (#EFE8DC) */}
         <rect x={0} y={0} width={width} height={section2Height} fill="var(--studio-cream)" />
 
-        {/* Base da Seção 03 — Espresso (#29211D) */}
+        {/* Base da seção Precisão no acabamento — Espresso sólido (#29211D) */}
         <rect
           x={0}
           y={section2Height}
@@ -140,42 +108,12 @@ export function ContinuousDiagonalLayer({
           fill="var(--studio-espresso)"
         />
 
-        {/* Nuance sutil em Marrom Profundo contida no interior da Seção 03 */}
-        <rect
-          x={0}
-          y={section2Height}
-          width={width}
-          height={totalHeight - section2Height}
-          fill="url(#studio7-sec3-warmth)"
+        {/* Divisor diagonal sólido exclusivamente na junção inferior entre Cuidado (Creme) e Precisão (Espresso) */}
+        <polygon
+          data-testid="continuous-diagonal-sec3-plane"
+          points={`0,${section2Height} ${width},${seamStartY} ${width},${section2Height + 2} 0,${section2Height + 2}`}
+          fill="var(--studio-espresso)"
         />
-
-        {path.bouncesInSection2 ? (
-          <>
-            {/* Continuação colinear exata da diagonal da Hero na Seção 02 */}
-            <polygon
-              points={`${startX},0 ${width},0 ${width},${bounceY}`}
-              fill="var(--studio-espresso)"
-            />
-            {/* Plano arquitetônico contínuo com degradê natural entre os tons de marrom */}
-            <polygon
-              data-testid="continuous-diagonal-sec3-plane"
-              points={`${width},${bounceY} ${width},${totalHeight} ${bottomX},${totalHeight}`}
-              fill="url(#studio7-brown-diagonal-gradient)"
-            />
-          </>
-        ) : (
-          <>
-            <polygon
-              points={`${startX},0 ${width},0 ${width},${section2Height} ${seamX},${section2Height}`}
-              fill="var(--studio-espresso)"
-            />
-            <polygon
-              data-testid="continuous-diagonal-sec3-plane"
-              points={`${seamX},${section2Height} ${width},${section2Height} ${width},${totalHeight} ${bottomX},${totalHeight}`}
-              fill="url(#studio7-brown-diagonal-gradient)"
-            />
-          </>
-        )}
       </svg>
     </div>
   );

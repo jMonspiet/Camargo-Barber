@@ -13,6 +13,7 @@ interface ServiceEditorialSectionProps {
   surface: 'cream' | 'espresso';
   photoPosition: 'left' | 'right';
   showHeroDiagonalContinuation?: boolean;
+  showMobileBottomSeam?: boolean;
   label: string;
   headlineLead: string;
   headlineAccent: string;
@@ -31,6 +32,7 @@ export function ServiceEditorialSection({
   surface,
   photoPosition,
   showHeroDiagonalContinuation = false,
+  showMobileBottomSeam = showHeroDiagonalContinuation,
   label,
   headlineLead,
   headlineAccent,
@@ -289,7 +291,7 @@ export function ServiceEditorialSection({
       </div>
 
       {/* Continuidade diagonal discreta para mobile (< 1024px) na transição Creme -> Espresso */}
-      {showHeroDiagonalContinuation && (
+      {showMobileBottomSeam && (
         <MobileDiagonalSeam
           fromSurface="cream"
           toSurface="espresso"

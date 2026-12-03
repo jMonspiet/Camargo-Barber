@@ -34,7 +34,7 @@
     min-height: 100dvh;
     background-color: var(--studio-cream);
     color: var(--studio-ink);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   #root {

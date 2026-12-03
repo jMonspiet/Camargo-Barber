@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CertificatesCarouselSection } from './components/CertificatesCarouselSection';
 import { ContinuousDiagonalLayer } from './components/ContinuousDiagonalLayer';
+import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
+import { LegalDocumentPage } from './components/LegalDocumentPage';
 import { LoadingScreen } from './components/LoadingScreen';
 import { LocationSection } from './components/LocationSection';
 import {
@@ -9,7 +11,14 @@ import {
   MobileHeroTransitionBand,
 } from './components/MobileEditorialTransitions';
 import { ServiceEditorialSection } from './components/ServiceEditorialSection';
+import { ServicesPricingSection } from './components/ServicesPricingSection';
 import { shouldSkipLoadingIntro } from './utils/loadingSequence';
+import {
+  SITE_ROUTES,
+  getRouteDocumentTitle,
+  resolveSiteRoute,
+  type SiteRoute,
+} from './utils/siteRoutes';
 import { STUDIO_ASSETS, STUDIO_COPY } from './utils/studioConfig';
 
 function readPrefersReducedMotion(): boolean {
@@ -19,8 +28,17 @@ function readPrefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+function readInitialRoute(): SiteRoute {
+  if (typeof window === 'undefined') {
+    return SITE_ROUTES.home;
+  }
+  return resolveSiteRoute(window.location.pathname);
+}
+
 export default function App() {
   const serviceWrapperRef = useRef<HTMLDivElement>(null);
+
+  const [route, setRoute] = useState<SiteRoute>(() => readInitialRoute());
 
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() =>
     readPrefersReducedMotion(),
@@ -30,6 +48,9 @@ export default function App() {
     if (typeof window === 'undefined') {
       return false;
     }
+    if (readInitialRoute() !== SITE_ROUTES.home) {
+      return false;
+    }
     return !shouldSkipLoadingIntro({
       prefersReducedMotion: readPrefersReducedMotion(),
       search: window.location.search,
@@ -37,6 +58,42 @@ export default function App() {
   });
 
   const [heroRevealed, setHeroRevealed] = useState<boolean>(() => !showLoading);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = getRouteDocumentTitle(route);
+    }
+  }, [route]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const handlePopState = () => {
+      const nextRoute = resolveSiteRoute(window.location.pathname);
+      setRoute(nextRoute);
+      if (nextRoute !== SITE_ROUTES.home) {
+        setShowLoading(false);
+        setHeroRevealed(true);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateTo = useCallback((nextRoute: SiteRoute) => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    if (window.location.pathname !== nextRoute) {
+      window.history.pushState({}, '', nextRoute);
+    }
+    setRoute(nextRoute);
+    setShowLoading(false);
+    setHeroRevealed(true);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) {
@@ -64,6 +121,10 @@ export default function App() {
     setHeroRevealed(true);
   }, []);
 
+  if (route !== SITE_ROUTES.home) {
+    return <LegalDocumentPage route={route} onNavigate={navigateTo} />;
+  }
+
   return (
     <div className="relative min-h-[100dvh] bg-[var(--studio-cream)] text-[var(--studio-ink)]">
       <HeroSection
@@ -71,13 +132,18 @@ export default function App() {
         prefersReducedMotion={prefersReducedMotion}
       />
 
-      {/* Faixa editorial de assinatura + corte diagonal conectando Hero à Seção 02 (apenas mobile) */}
+      {/* Faixa editorial de assinatura + corte diagonal conectando Hero à seção seguinte (apenas mobile) */}
       <MobileHeroTransitionBand
         isRevealed={heroRevealed}
         prefersReducedMotion={prefersReducedMotion}
       />
 
-      {/* Continuidade arquitetônica diagonal envolvendo Seção 02 e Seção 03 */}
+      {/* Seção 02 — Serviços e Preços */}
+      <ServicesPricingSection
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Continuidade arquitetônica diagonal envolvendo Cuidado em cada detalhe e Precisão no acabamento */}
       <div ref={serviceWrapperRef} className="relative w-full">
         <ContinuousDiagonalLayer containerRef={serviceWrapperRef} />
 
@@ -87,7 +153,7 @@ export default function App() {
           testId="service-care-section"
           surface="cream"
           photoPosition="left"
-          showHeroDiagonalContinuation
+          showMobileBottomSeam
           label={STUDIO_COPY.serviceCare.label}
           headlineLead={STUDIO_COPY.serviceCare.headlineLead}
           headlineAccent={STUDIO_COPY.serviceCare.headlineAccent}
@@ -142,6 +208,9 @@ export default function App() {
 
       {/* Seção 05 — Como Chegar (localização e vídeo do percurso até o pátio) */}
       <LocationSection prefersReducedMotion={prefersReducedMotion} />
+
+      {/* Seção 06 — Rodapé institucional, canais oficiais e documentos legais */}
+      <FooterSection onNavigate={navigateTo} currentRoute={route} />
 
       {showLoading && (
         <LoadingScreen

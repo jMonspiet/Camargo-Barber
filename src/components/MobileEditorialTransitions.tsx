@@ -85,16 +85,18 @@ export function MobileDiagonalSeam({
   const toColor = SURFACE_COLOR[toSurface];
 
   const isUpRight = direction === 'up-right';
+  // A base externa usa toColor (superfície seguinte) e o polígono superior desenha fromColor
+  // estendido além de y = -1, impedindo qualquer fresta horizontal de 1px na borda inferior.
   const polygonPoints = isUpRight
-    ? '100,2 100,32 0,32'
-    : '0,4 100,30 100,32 0,32';
+    ? '-1,-1 101,-1 101,2 -1,29'
+    : '-1,-1 101,-1 101,29 -1,4';
 
   return (
     <div
       data-testid={`mobile-diagonal-seam-${fromSurface}-to-${toSurface}`}
       aria-hidden="true"
       className="pointer-events-none relative z-10 -mt-px w-full overflow-hidden lg:hidden"
-      style={{ backgroundColor: fromColor }}
+      style={{ backgroundColor: toColor }}
     >
       <div className="h-7 w-full sm:h-9">
         <svg
@@ -104,7 +106,7 @@ export function MobileDiagonalSeam({
           preserveAspectRatio="none"
           className="block h-full w-full"
         >
-          <polygon points={polygonPoints} fill={toColor} />
+          <polygon points={polygonPoints} fill={fromColor} />
         </svg>
       </div>
     </div>
