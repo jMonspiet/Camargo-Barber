@@ -24,7 +24,7 @@ interface ServicesCircularStageProps {
 }
 
 const SERVICE_NAME_CLASS: Record<ServicesViewportProfile, string> = {
-  mobile: 'text-[clamp(1.08rem,4.4vw,1.45rem)] leading-[1.08]',
+  mobile: 'text-[clamp(1.22rem,5.2vw,1.52rem)] leading-[1.08]',
   tabletPortrait: 'text-[1.82rem] leading-[1.06]',
   tabletLandscape: 'text-[2.05rem] leading-[1.05]',
   laptop: 'text-[2.35rem] leading-[1.05]',

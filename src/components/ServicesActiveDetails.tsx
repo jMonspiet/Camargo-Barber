@@ -14,7 +14,7 @@ interface ServicesActiveDetailsProps {
 }
 
 const PRICE_TEXT_CLASS: Record<ServicesViewportProfile, string> = {
-  mobile: 'text-[clamp(1.68rem,7vw,2.3rem)] leading-[0.96]',
+  mobile: 'text-[2.15rem] leading-[0.96]',
   tabletPortrait: 'text-[2.65rem] leading-[0.96]',
   tabletLandscape: 'text-[3.1rem] leading-[0.96]',
   laptop: 'text-[3.7rem] leading-[0.95]',
@@ -22,7 +22,7 @@ const PRICE_TEXT_CLASS: Record<ServicesViewportProfile, string> = {
 };
 
 const CURRENCY_TEXT_CLASS: Record<ServicesViewportProfile, string> = {
-  mobile: 'text-[13px]',
+  mobile: 'text-[14px]',
   tabletPortrait: 'text-[15px]',
   tabletLandscape: 'text-[16px]',
   laptop: 'text-[18px]',
@@ -30,7 +30,7 @@ const CURRENCY_TEXT_CLASS: Record<ServicesViewportProfile, string> = {
 };
 
 const DURATION_VALUE_CLASS: Record<ServicesViewportProfile, string> = {
-  mobile: 'text-[14.5px]',
+  mobile: 'text-[15.5px]',
   tabletPortrait: 'text-[17px]',
   tabletLandscape: 'text-[18px]',
   laptop: 'text-[19px]',
@@ -44,13 +44,22 @@ export function ServicesActiveDetails({
 }: ServicesActiveDetailsProps) {
   const { currency, amount } = splitServicePrice(service.price);
   const transitionDuration = prefersReducedMotion ? 0 : 0.12;
-  const isTabletPortrait = viewportProfile === 'tabletPortrait';
+  const isStackedCompact =
+    viewportProfile === 'mobile' || viewportProfile === 'tabletPortrait';
 
-  const containerClass = isTabletPortrait
-    ? 'flex min-h-[72px] w-full flex-col items-center justify-center text-left'
-    : viewportProfile === 'mobile'
-      ? 'flex min-h-[124px] flex-col items-start justify-center text-left'
-      : 'flex min-h-[196px] flex-col items-start justify-center text-left';
+  const containerClass =
+    viewportProfile === 'mobile'
+      ? 'flex min-h-[60px] w-full flex-col items-center justify-center text-left'
+      : viewportProfile === 'tabletPortrait'
+        ? 'flex min-h-[72px] w-full flex-col items-center justify-center text-left'
+        : 'flex min-h-[196px] flex-col items-start justify-center text-left';
+
+  const innerRowClass =
+    viewportProfile === 'mobile'
+      ? 'flex w-full max-w-[360px] items-center justify-center gap-6 will-change-[opacity]'
+      : viewportProfile === 'tabletPortrait'
+        ? 'flex w-full max-w-[460px] items-center justify-center gap-8 will-change-[opacity]'
+        : 'w-full will-change-[opacity]';
 
   return (
     <div
@@ -64,11 +73,7 @@ export function ServicesActiveDetails({
         initial={{ opacity: prefersReducedMotion ? 1 : 0.72 }}
         animate={{ opacity: 1 }}
         transition={{ duration: transitionDuration, ease: EDITORIAL_EASE }}
-        className={
-          isTabletPortrait
-            ? 'flex w-full max-w-[460px] items-center justify-center gap-8 will-change-[opacity]'
-            : 'w-full will-change-[opacity]'
-        }
+        className={innerRowClass}
       >
         <div className="text-left">
           <p
@@ -89,8 +94,8 @@ export function ServicesActiveDetails({
         <span
           aria-hidden="true"
           className={
-            isTabletPortrait
-              ? 'block h-11 w-px shrink-0 bg-[#9A805D]/45'
+            isStackedCompact
+              ? 'block h-10 w-px shrink-0 bg-[#9A805D]/45 sm:h-11'
               : 'my-3 block h-px w-9 bg-[#9A805D]/50 sm:my-4 sm:w-12 lg:my-5 lg:w-14 xl:my-6 xl:w-16'
           }
         />

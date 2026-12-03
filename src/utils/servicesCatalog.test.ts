@@ -259,7 +259,7 @@ test('services scroll math clamps progress, snaps nearest index, damps motion, a
   assert.ok(damped > 0 && damped < 4);
   assert.equal(computeDampedPosition(3.9995, 4, 16.67, 48), 4);
 
-  assert.equal(computeTrackHeightCss(13, 'mobile'), 'calc(100svh + 180svh)');
+  assert.equal(computeTrackHeightCss(13, 'mobile'), 'calc(100svh + 156svh)');
   assert.equal(
     computeTrackHeightCss(13, 'tabletPortrait'),
     'calc(100svh + 180svh)',

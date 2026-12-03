@@ -4,7 +4,8 @@ import {
 } from './servicesCatalog';
 
 export const SERVICES_SCROLL_CONFIG = {
-  scrollPerServiceMobileVh: 15,
+  scrollPerServiceMobileVh: 13,
+  scrollPerServiceTabletPortraitVh: 15,
   scrollPerServiceTabletLandscapeVh: 17,
   scrollPerServiceDesktopVh: 18,
   dampingTimeConstantMs: 48,
@@ -57,6 +58,8 @@ export function computeTrackHeightCss(
     perStepVh = SERVICES_SCROLL_CONFIG.scrollPerServiceDesktopVh;
   } else if (viewport === 'tabletLandscape') {
     perStepVh = SERVICES_SCROLL_CONFIG.scrollPerServiceTabletLandscapeVh;
+  } else if (viewport === 'tabletPortrait') {
+    perStepVh = SERVICES_SCROLL_CONFIG.scrollPerServiceTabletPortraitVh;
   } else {
     perStepVh = SERVICES_SCROLL_CONFIG.scrollPerServiceMobileVh;
   }

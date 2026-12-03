@@ -168,16 +168,16 @@ export const SERVICE_ARC_PRESETS: Record<
   ArcLayoutPreset
 > = {
   mobile: {
-    radiusPx: 235,
+    radiusPx: 265,
     angleStepDeg: 14.5,
     tiltStepDeg: 4.25,
     visibleWindow: 2.25,
-    stageHeightPx: 292,
-    arcFocalX: 42,
-    textGapPx: 13,
+    stageHeightPx: 356,
+    arcFocalX: 64,
+    textGapPx: 20,
     arcHalfSpanDeg: 31,
-    innerArcOffsetPx: 9,
-    pointerLengthPx: 20,
+    innerArcOffsetPx: 11,
+    pointerLengthPx: 24,
   },
   tabletPortrait: {
     radiusPx: 285,

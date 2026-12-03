@@ -38,7 +38,7 @@ const INTERRUPT_KEYS = new Set([
 
 const STAGE_WRAPPER_CLASS: Record<ServicesViewportProfile, string> = {
   mobile:
-    'mx-auto w-full max-w-[540px] px-4 pt-[clamp(24px,4svh,36px)] pb-5 min-[360px]:px-5',
+    'mx-auto w-full max-w-[540px] px-4 pt-[max(1.5rem,calc(env(safe-area-inset-top)+3.5svh))] pb-5 min-[360px]:px-5',
   tabletPortrait:
     'mx-auto w-full max-w-[580px] px-6 pt-[clamp(30px,5.5svh,54px)] pb-6',
   tabletLandscape:
@@ -50,7 +50,7 @@ const STAGE_WRAPPER_CLASS: Record<ServicesViewportProfile, string> = {
 };
 
 const HEADER_CONTAINER_CLASS: Record<ServicesViewportProfile, string> = {
-  mobile: 'max-w-[540px] text-left',
+  mobile: 'mx-auto max-w-[440px] text-center',
   tabletPortrait: 'mx-auto max-w-[540px] text-center',
   tabletLandscape: 'mx-auto max-w-[660px] text-center',
   laptop: 'mx-auto max-w-[700px] text-center',
@@ -58,7 +58,7 @@ const HEADER_CONTAINER_CLASS: Record<ServicesViewportProfile, string> = {
 };
 
 const HEADER_DESCRIPTION_CLASS: Record<ServicesViewportProfile, string> = {
-  mobile: 'mt-2.5 max-w-[40ch] text-[14.5px] leading-[1.58]',
+  mobile: 'mx-auto mt-2.5 max-w-[38ch] text-[14.5px] leading-[1.58]',
   tabletPortrait: 'mx-auto mt-3 max-w-[42ch] text-[15.5px] leading-[1.6]',
   tabletLandscape: 'mx-auto mt-2.5 max-w-[44ch] text-[15.5px] leading-[1.6]',
   laptop: 'mx-auto mt-3 max-w-[46ch] text-[16.5px] leading-[1.62]',
@@ -67,7 +67,7 @@ const HEADER_DESCRIPTION_CLASS: Record<ServicesViewportProfile, string> = {
 
 const COMPOSITION_LAYOUT_CLASS: Record<ServicesViewportProfile, string> = {
   mobile:
-    'mt-3.5 grid grid-cols-[minmax(106px,35%)_minmax(0,1fr)] items-center gap-3.5 min-[360px]:gap-4',
+    'mt-[clamp(16px,3.2svh,28px)] flex flex-col items-center gap-[clamp(12px,2.4svh,22px)]',
   tabletPortrait: 'mt-4 flex flex-col items-center gap-3',
   tabletLandscape:
     'mx-auto mt-3 grid w-full max-w-[820px] grid-cols-[minmax(230px,280px)_minmax(0,1fr)] items-center gap-10',
@@ -362,7 +362,8 @@ export function ServicesPricingSection({
     ? { opacity: 1, y: 0 }
     : { opacity: 0, y: SCROLL_REVEAL_PARAMS.descriptionOffsetY };
 
-  const isTabletPortrait = viewportProfile === 'tabletPortrait';
+  const isStackedCompact =
+    viewportProfile === 'mobile' || viewportProfile === 'tabletPortrait';
 
   return (
     <section
@@ -472,7 +473,7 @@ export function ServicesPricingSection({
 
               <div
                 className={
-                  isTabletPortrait
+                  isStackedCompact
                     ? 'mx-auto w-full max-w-[460px]'
                     : 'min-w-0 w-full'
                 }
