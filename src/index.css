@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+:root {
+  --studio-cream: #EFE8DC;
+  --studio-espresso: #29211D;
+  --studio-deep-brown: #40342C;
+  --studio-gold: #9A805D;
+  --studio-off-white: #F5EFE6;
+  --studio-ink: #171715;
+}
+
 @theme {
   --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -14,47 +23,44 @@
 
 @layer base {
   html {
-    background-color: #EFE8DC;
-    color: #171715;
+    background-color: var(--studio-cream);
+    color: var(--studio-ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
-    background-color: #EFE8DC;
-    color: #171715;
+    min-height: 100dvh;
+    background-color: var(--studio-cream);
+    color: var(--studio-ink);
     overflow-x: hidden;
   }
 
+  #root {
+    background-color: var(--studio-cream);
+  }
+
   :focus-visible {
-    outline: 2px solid #9A805D;
+    outline: 2px solid var(--studio-gold);
     outline-offset: 3px;
   }
 }
 
-/* Preserves original logo artwork while seamlessly integrating paper tone into #EFE8DC */
-.studio7-logo-blend {
-  mix-blend-mode: multiply;
-  filter: grayscale(1) brightness(1.22) contrast(1.38);
-  -webkit-mask-image: radial-gradient(ellipse 84% 86% at 50% 49%, #000 72%, transparent 96%);
-  mask-image: radial-gradient(ellipse 84% 86% at 50% 49%, #000 72%, transparent 96%);
-}
-
 /* Geometria diagonal arquitetônica para a superfície Espresso (#29211D) */
 .studio7-diagonal-espresso {
-  clip-path: polygon(0 114px, 100% 58px, 100% calc(100% - 94px), 0 calc(100% - 178px));
+  clip-path: polygon(0 90px, 100% 60px, 100% calc(100% - 66px), 0 calc(100% - 134px));
 }
 
 @media (min-width: 360px) and (max-width: 639px) {
   .studio7-diagonal-espresso {
-    clip-path: polygon(0 122px, 100% 62px, 100% calc(100% - 96px), 0 calc(100% - 188px));
+    clip-path: polygon(0 96px, 100% 66px, 100% calc(100% - 72px), 0 calc(100% - 144px));
   }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .studio7-diagonal-espresso {
-    clip-path: polygon(0 144px, 100% 74px, 100% calc(100% - 108px), 0 calc(100% - 210px));
+    clip-path: polygon(0 114px, 100% 80px, 100% calc(100% - 84px), 0 calc(100% - 166px));
   }
 }
 

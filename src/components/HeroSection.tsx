@@ -29,13 +29,13 @@ export function HeroSection({
       id="hero-studio7"
       data-testid="hero-section"
       data-revealed={isRevealed ? 'true' : 'false'}
-      className="relative w-full overflow-hidden bg-[#EFE8DC] lg:min-h-[100svh] lg:overflow-x-clip lg:overflow-y-visible"
+      className="relative flex min-h-[clamp(548px,152vw,690px)] w-full flex-col overflow-hidden bg-[var(--studio-cream)] sm:min-h-[720px] lg:block lg:min-h-[100svh] lg:overflow-x-clip lg:overflow-y-visible"
     >
       {/* 1. Superfície geométrica Espresso (#29211D) com divisão diagonal contínua */}
       <motion.div
         data-testid="diagonal-espresso-surface"
         aria-hidden="true"
-        className="studio7-diagonal-espresso pointer-events-none absolute inset-0 bg-[#29211D]"
+        className="studio7-diagonal-espresso pointer-events-none absolute inset-0 bg-[var(--studio-espresso)]"
         initial={bgInitial}
         animate={bgTarget}
         transition={{
@@ -58,22 +58,22 @@ export function HeroSection({
         />
       </motion.div>
 
-      {/* 5. Identificação discreta da marca na região creme superior esquerda */}
+      {/* 5. Identificação discreta da marca na região creme superior */}
       <HeroHeader
         isRevealed={isRevealed}
         prefersReducedMotion={prefersReducedMotion}
       />
 
-      {/* 2. Felipe centralizado em camada independente atravessando a diagonal */}
-      <div className="relative z-10 pt-2 lg:static lg:pt-0">
+      {/* 2. Felipe ancorado à direita no mobile e centralizado no desktop atravessando a diagonal */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 lg:static">
         <HeroPortrait
           isRevealed={isRevealed}
           prefersReducedMotion={prefersReducedMotion}
         />
       </div>
 
-      {/* 3 & 4. Mobile: CTA único integrado à faixa marrom. Desktop: convites assimétricos preservados */}
-      <main className="pointer-events-none absolute inset-0 z-30 mx-auto w-full max-w-[1440px] overflow-hidden lg:static lg:flex lg:h-[100svh] lg:flex-row lg:justify-between lg:overflow-visible lg:px-12 lg:py-0 xl:px-16">
+      {/* 3 & 4. Mobile: proposta de valor + dois CTAs empilhados. Desktop: convites assimétricos preservados */}
+      <main className="relative z-30 mx-auto flex w-full max-w-[1440px] flex-1 flex-col lg:static lg:flex lg:h-[100svh] lg:flex-row lg:justify-between lg:overflow-visible lg:px-12 lg:py-0 xl:px-16">
         <MobileHeroBookingCta
           isRevealed={isRevealed}
           prefersReducedMotion={prefersReducedMotion}

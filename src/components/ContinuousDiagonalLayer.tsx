@@ -129,7 +129,7 @@ export function ContinuousDiagonalLayer({
         </defs>
 
         {/* Base da Seção 02 — Creme (#EFE8DC) */}
-        <rect x={0} y={0} width={width} height={section2Height} fill="#EFE8DC" />
+        <rect x={0} y={0} width={width} height={section2Height} fill="var(--studio-cream)" />
 
         {/* Base da Seção 03 — Espresso (#29211D) */}
         <rect
@@ -137,7 +137,7 @@ export function ContinuousDiagonalLayer({
           y={section2Height}
           width={width}
           height={totalHeight - section2Height}
-          fill="#29211D"
+          fill="var(--studio-espresso)"
         />
 
         {/* Nuance sutil em Marrom Profundo contida no interior da Seção 03 */}
@@ -154,7 +154,7 @@ export function ContinuousDiagonalLayer({
             {/* Continuação colinear exata da diagonal da Hero na Seção 02 */}
             <polygon
               points={`${startX},0 ${width},0 ${width},${bounceY}`}
-              fill="#29211D"
+              fill="var(--studio-espresso)"
             />
             {/* Plano arquitetônico contínuo com degradê natural entre os tons de marrom */}
             <polygon
@@ -167,7 +167,7 @@ export function ContinuousDiagonalLayer({
           <>
             <polygon
               points={`${startX},0 ${width},0 ${width},${section2Height} ${seamX},${section2Height}`}
-              fill="#29211D"
+              fill="var(--studio-espresso)"
             />
             <polygon
               data-testid="continuous-diagonal-sec3-plane"

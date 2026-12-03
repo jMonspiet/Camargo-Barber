@@ -1,5 +1,5 @@
 export const STUDIO_ASSETS = {
-  logo: '/assets/aistudio/Log_tipo_Barber_Studio_7_sem_Linhas_7a5ceae4.png',
+  logo: '/assets/studio7-logo-transparent.png',
   portraitTransparent:
     '/assets/aistudio/Retrato_Jovem_com__culos_e_Casaco_Preto_f92e1f93.png',
   serviceCarePhoto:
@@ -35,6 +35,17 @@ export const STUDIO_COPY = {
     description:
       'Acompanhe os cortes, os resultados e os bastidores do Studio 7.',
     cta: 'Acompanhar no Instagram',
+  },
+  mobileHero: {
+    eyebrow: 'BARBEARIA PROFISSIONAL',
+    headlineLead: 'Corte, estilo',
+    headlineConnector: 'e',
+    headlineAccent: 'identidade.',
+    description:
+      'Mais do que um corte, uma experiência feita para o seu estilo.',
+    primaryCta: 'Agendar horário',
+    secondaryCta: 'Conheça meu trabalho',
+    directionsCta: 'Como chegar',
   },
   serviceCare: {
     label: 'CUIDADO E ATENÇÃO',

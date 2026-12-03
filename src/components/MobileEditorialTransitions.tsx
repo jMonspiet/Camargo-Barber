@@ -24,7 +24,7 @@ export function HeroMobileBasePlane({
     <motion.div
       data-testid="hero-mobile-base-plane"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[40px] sm:h-[48px] lg:hidden will-change-transform"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[34px] sm:h-[42px] lg:hidden will-change-transform"
       initial={initialState}
       animate={targetState}
       transition={{
@@ -40,39 +40,23 @@ export function HeroMobileBasePlane({
         preserveAspectRatio="none"
         className="block h-full w-full"
       >
-        <polygon points="0,30 100,0 100,40 0,40" fill="#29211D" />
+        <polygon points="0,28 100,0 100,40 0,40" fill="var(--studio-espresso)" />
       </svg>
     </motion.div>
   );
 }
 
 /**
- * Faixa diagonal limpa entre a Hero e a seção "Cuidado e atenção" (mobile).
- * Preserva integralmente a superfície Espresso, altura, formato e inclinação
- * sem textos nem linhas decorativas.
+ * Transição diagonal contínua entre a Hero e a seção "Cuidado e atenção" (mobile).
+ * Reduz o intervalo vazio e conecta a faixa espresso diretamente à composição editorial seguinte.
  */
 export function MobileHeroTransitionBand(_props: HeroMobileBaseProps) {
   return (
     <div
       data-testid="mobile-hero-transition-band"
       aria-hidden="true"
-      className="pointer-events-none relative z-20 -mt-px w-full overflow-hidden bg-[#29211D] lg:hidden"
-    >
-      <div className="h-[36px] w-full bg-[#29211D] sm:h-[38px]" />
-
-      {/* Corte diagonal descendente que abre espaço à esquerda para "CUIDADO E ATENÇÃO" */}
-      <div className="h-6 w-full bg-[#29211D] sm:h-7">
-        <svg
-          width="100%"
-          height="100%"
-          viewBox="0 0 100 28"
-          preserveAspectRatio="none"
-          className="block h-full w-full"
-        >
-          <polygon points="0,4 100,26 100,28 0,28" fill="#EFE8DC" />
-        </svg>
-      </div>
-    </div>
+      className="pointer-events-none relative z-10 -mt-px h-4 w-full bg-[var(--studio-espresso)] sm:h-5 lg:hidden"
+    />
   );
 }
 
@@ -83,9 +67,9 @@ interface MobileDiagonalSeamProps {
   prefersReducedMotion?: boolean;
 }
 
-const SURFACE_HEX = {
-  cream: '#EFE8DC',
-  espresso: '#29211D',
+const SURFACE_COLOR = {
+  cream: 'var(--studio-cream)',
+  espresso: 'var(--studio-espresso)',
 } as const;
 
 /**
@@ -97,8 +81,8 @@ export function MobileDiagonalSeam({
   toSurface,
   direction,
 }: MobileDiagonalSeamProps) {
-  const fromHex = SURFACE_HEX[fromSurface];
-  const toHex = SURFACE_HEX[toSurface];
+  const fromColor = SURFACE_COLOR[fromSurface];
+  const toColor = SURFACE_COLOR[toSurface];
 
   const isUpRight = direction === 'up-right';
   const polygonPoints = isUpRight
@@ -110,7 +94,7 @@ export function MobileDiagonalSeam({
       data-testid={`mobile-diagonal-seam-${fromSurface}-to-${toSurface}`}
       aria-hidden="true"
       className="pointer-events-none relative z-10 -mt-px w-full overflow-hidden lg:hidden"
-      style={{ backgroundColor: fromHex }}
+      style={{ backgroundColor: fromColor }}
     >
       <div className="h-7 w-full sm:h-9">
         <svg
@@ -120,7 +104,7 @@ export function MobileDiagonalSeam({
           preserveAspectRatio="none"
           className="block h-full w-full"
         >
-          <polygon points={polygonPoints} fill={toHex} />
+          <polygon points={polygonPoints} fill={toColor} />
         </svg>
       </div>
     </div>

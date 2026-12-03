@@ -34,10 +34,10 @@ export function HeroPortrait({
   const captionTarget = isRevealed ? { opacity: 1 } : captionInitial;
 
   return (
-    <figure className="relative z-10 flex w-full justify-center pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:w-auto lg:-translate-x-1/2">
+    <figure className="pointer-events-none flex w-full justify-end lg:absolute lg:bottom-0 lg:left-1/2 lg:w-auto lg:-translate-x-1/2 lg:justify-center">
       <motion.div
         data-testid="hero-portrait"
-        className="relative flex translate-x-[14vw] justify-center will-change-transform origin-bottom min-[390px]:translate-x-[15vw] sm:translate-x-[11vw] lg:translate-x-0"
+        className="relative flex translate-x-[22.5vw] justify-end will-change-transform origin-bottom min-[360px]:translate-x-[21vw] min-[390px]:translate-x-[19vw] sm:translate-x-[12.5vw] lg:translate-x-0 lg:justify-center"
         initial={portraitInitial}
         animate={portraitTarget}
         transition={{
@@ -51,7 +51,7 @@ export function HeroPortrait({
         }}
       >
         {hasError ? (
-          <div className="flex h-[clamp(420px,124vw,520px)] w-[340px] flex-col items-center justify-center bg-[#29211D] px-8 text-center sm:h-[550px] lg:h-[720px] lg:w-[480px]">
+          <div className="flex h-[clamp(440px,128vw,560px)] w-[340px] flex-col items-center justify-center bg-[#29211D] px-8 text-center sm:h-[600px] lg:h-[720px] lg:w-[480px]">
             <span className="font-serif text-3xl font-medium italic text-[#F5EFE6]">
               {STUDIO_COPY.personName}
             </span>
@@ -66,7 +66,7 @@ export function HeroPortrait({
             fetchPriority="high"
             referrerPolicy="no-referrer"
             onError={() => setHasError(true)}
-            className="h-[clamp(420px,124vw,520px)] w-auto max-w-none object-contain object-bottom select-none sm:h-[550px] lg:h-[85svh] xl:h-[90svh]"
+            className="h-[clamp(440px,128vw,560px)] w-auto max-w-none object-contain object-bottom select-none sm:h-[600px] lg:h-[85svh] xl:h-[90svh]"
           />
         )}
 

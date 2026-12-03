@@ -1,11 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { EDITORIAL_EASE, LOADING_TIMINGS_MS } from '../utils/loadingSequence';
+import { STUDIO_ASSETS } from '../utils/studioConfig';
 import { BrandLogo } from './BrandLogo';
 
 interface LoadingScreenProps {
   onExitStart: () => void;
   onComplete: () => void;
+}
+
+function waitForImageReady(src: string): Promise<void> {
+  if (typeof Image === 'undefined') {
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.src = src;
+
+    if (img.complete) {
+      if (typeof img.decode === 'function') {
+        img.decode().then(resolve, resolve);
+      } else {
+        resolve();
+      }
+      return;
+    }
+
+    const done = () => resolve();
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
 }
 
 export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
@@ -14,13 +39,46 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
   const exitStartedRef = useRef(false);
 
   useEffect(() => {
-    const exitTimer = window.setTimeout(() => {
-      if (!exitStartedRef.current) {
-        exitStartedRef.current = true;
-        setIsExiting(true);
-        onExitStart();
+    let cancelled = false;
+    let dwellDone = false;
+    let assetsDone = false;
+
+    const triggerExit = () => {
+      if (cancelled || exitStartedRef.current) return;
+      exitStartedRef.current = true;
+      setIsExiting(true);
+      onExitStart();
+    };
+
+    const maybeExit = () => {
+      if (dwellDone && assetsDone) {
+        triggerExit();
       }
+    };
+
+    const exitTimer = window.setTimeout(() => {
+      dwellDone = true;
+      maybeExit();
     }, LOADING_TIMINGS_MS.curtainExitStart);
+
+    const assetsReadyTimer = window.setTimeout(() => {
+      assetsDone = true;
+      maybeExit();
+    }, LOADING_TIMINGS_MS.failsafeUnmount - 300);
+
+    const fontsReady =
+      typeof document !== 'undefined' && document.fonts?.ready
+        ? document.fonts.ready.catch(() => undefined)
+        : Promise.resolve();
+
+    Promise.all([
+      fontsReady,
+      waitForImageReady(STUDIO_ASSETS.logo),
+      waitForImageReady(STUDIO_ASSETS.portraitTransparent),
+    ]).then(() => {
+      assetsDone = true;
+      maybeExit();
+    });
 
     const failsafeTimer = window.setTimeout(() => {
       if (!exitStartedRef.current) {
@@ -34,7 +92,9 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
     }, LOADING_TIMINGS_MS.failsafeUnmount);
 
     return () => {
+      cancelled = true;
       window.clearTimeout(exitTimer);
+      window.clearTimeout(assetsReadyTimer);
       window.clearTimeout(failsafeTimer);
     };
   }, [onComplete, onExitStart]);
@@ -45,7 +105,7 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
       data-state={isExiting ? 'exiting' : 'assembling'}
       aria-label="Carregando Studio 7 Barber"
       aria-busy={!isExiting}
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#EFE8DC] px-6 overflow-hidden will-change-transform ${
+      className={`fixed inset-0 z-50 flex h-[100dvh] min-h-[100svh] w-full items-center justify-center bg-[var(--studio-cream)] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] overflow-hidden will-change-transform ${
         isExiting ? 'pointer-events-none' : ''
       }`}
       initial={{ y: '0%' }}
@@ -61,7 +121,7 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
         }
       }}
     >
-      <div className="w-[230px] sm:w-[275px] md:w-[310px]">
+      <div className="w-[260px] sm:w-[295px] md:w-[315px]">
         <BrandLogo variant="animated" className="w-full" />
       </div>
     </motion.div>

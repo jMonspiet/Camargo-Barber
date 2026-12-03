@@ -32,9 +32,7 @@ export function BrandLogo({
 
   if (variant === 'static') {
     return (
-      <div
-        className={`relative aspect-[1448/1086] bg-[#EFE8DC] select-none ${className}`}
-      >
+      <div className={`relative aspect-[1448/1086] select-none ${className}`}>
         <img
           src={STUDIO_ASSETS.logo}
           alt={STUDIO_COPY.logoAlt}
@@ -44,7 +42,7 @@ export function BrandLogo({
           fetchPriority="high"
           referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
-          className="h-full w-full object-contain studio7-logo-blend pointer-events-none"
+          className="h-full w-full object-contain pointer-events-none"
         />
       </div>
     );
@@ -58,7 +56,7 @@ export function BrandLogo({
     >
       {/* Etapa A — Símbolo superior (0% a 67.1% da altura original) */}
       <motion.div
-        className="absolute inset-0 studio7-logo-blend will-change-transform"
+        className="absolute inset-0 will-change-transform"
         style={{
           clipPath: 'inset(0% 0% 32.9% 0%)',
           transformOrigin: '50% 42%',
@@ -87,7 +85,7 @@ export function BrandLogo({
 
       {/* Etapa B — STUDIO 7 (67.1% a 80.8% da altura original) */}
       <motion.div
-        className="absolute inset-0 studio7-logo-blend will-change-transform"
+        className="absolute inset-0 will-change-transform"
         style={{
           clipPath: 'inset(67.1% 0% 19.2% 0%)',
         }}
@@ -114,7 +112,7 @@ export function BrandLogo({
 
       {/* Etapa C — BARBER (80.8% a 100% da altura original) */}
       <motion.div
-        className="absolute inset-0 studio7-logo-blend will-change-transform"
+        className="absolute inset-0 will-change-transform"
         style={{
           clipPath: 'inset(80.8% 0% 0% 0%)',
         }}

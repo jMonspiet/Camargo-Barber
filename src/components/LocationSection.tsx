@@ -175,7 +175,7 @@ export function LocationSection({
       data-video-playing={isPlaying ? 'true' : 'false'}
       data-video-muted={isMuted ? 'true' : 'false'}
       data-video-user-paused={userPaused ? 'true' : 'false'}
-      className="relative w-full overflow-x-clip bg-[#29211D] pt-3 pb-14 text-[#F5EFE6] sm:pt-5 sm:pb-16 lg:py-28 xl:py-32"
+      className="relative w-full overflow-x-clip bg-[var(--studio-espresso)] pt-3 pb-14 text-[var(--studio-off-white)] sm:pt-5 sm:pb-16 lg:py-28 xl:py-32"
     >
       {/* Nuance sutil em Marrom Profundo harmonizando com a identidade da página */}
       <div

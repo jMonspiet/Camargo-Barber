@@ -327,7 +327,7 @@ export function CertificatesCarouselSection({
       aria-label="Formação e certificados do Studio 7 Barber"
       data-active-logical-index={normalizeLogicalIndex(virtualIndex, total)}
       data-autoplay-paused={isAutoplayPaused ? 'true' : 'false'}
-      className="relative w-full overflow-x-clip bg-[#EFE8DC] pt-3 pb-7 text-[#171715] sm:pt-5 sm:pb-10 lg:py-28 xl:py-32"
+      className="relative w-full overflow-x-clip bg-[var(--studio-cream)] pt-3 pb-7 text-[var(--studio-ink)] sm:pt-5 sm:pb-10 lg:py-28 xl:py-32"
     >
       <div className="mx-auto w-full max-w-[1440px]">
         <div className="grid grid-cols-1 gap-y-6 sm:gap-y-8 lg:grid-cols-[minmax(0,365px)_minmax(0,1fr)] lg:items-center lg:gap-x-8 lg:gap-y-0 xl:grid-cols-[minmax(0,445px)_minmax(0,1fr)] xl:gap-x-12">

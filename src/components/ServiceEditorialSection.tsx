@@ -49,8 +49,8 @@ export function ServiceEditorialSection({
   const isPhotoRight = photoPosition === 'right';
 
   const sectionBgClass = isEspresso
-    ? 'bg-[#29211D] lg:bg-transparent text-[#F5EFE6]'
-    : 'bg-[#EFE8DC] lg:bg-transparent text-[#171715]';
+    ? 'bg-[var(--studio-espresso)] lg:bg-transparent text-[var(--studio-off-white)]'
+    : 'bg-[var(--studio-cream)] lg:bg-transparent text-[var(--studio-ink)]';
 
   const labelClass = isEspresso
     ? 'text-[#C4A87E]'
@@ -131,6 +131,28 @@ export function ServiceEditorialSection({
       data-testid={testId}
       className={`relative w-full overflow-x-clip ${sectionBgClass}`}
     >
+      {/* Continuidade diagonal espresso prolongada da Hero até a região central da Seção 02 (apenas mobile < 1024px) */}
+      {showHeroDiagonalContinuation && (
+        <div
+          data-testid="mobile-service-care-espresso-continuation"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 -mt-px z-0 h-[53%] overflow-hidden lg:hidden"
+        >
+          <svg
+            width="100%"
+            height="100%"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="block h-full w-full"
+          >
+            <polygon
+              points="0,0 100,0 100,100 0,84"
+              fill="var(--studio-espresso)"
+            />
+          </svg>
+        </div>
+      )}
+
       {/* Nuance sutil de profundidade no mobile quando em Espresso */}
       {isEspresso && (
         <div
@@ -144,9 +166,9 @@ export function ServiceEditorialSection({
       )}
 
       <div
-        className={`relative z-10 mx-auto w-full max-w-[1380px] px-5 min-[360px]:px-6 sm:px-10 lg:px-14 lg:py-36 xl:px-16 xl:py-40 ${
+        className={`relative z-20 mx-auto w-full max-w-[1380px] px-5 min-[360px]:px-6 sm:px-10 lg:px-14 lg:py-36 xl:px-16 xl:py-40 ${
           showHeroDiagonalContinuation
-            ? 'pt-3.5 pb-6 sm:pt-5 sm:pb-9'
+            ? 'pt-7 pb-6 sm:pt-9 sm:pb-9'
             : 'pt-4 pb-7 sm:pt-5 sm:pb-10'
         }`}
       >

@@ -65,7 +65,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-[100svh] bg-[#EFE8DC] text-[#171715]">
+    <div className="relative min-h-[100dvh] bg-[var(--studio-cream)] text-[var(--studio-ink)]">
       <HeroSection
         isRevealed={heroRevealed}
         prefersReducedMotion={prefersReducedMotion}
