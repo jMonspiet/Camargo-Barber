@@ -1,0 +1,11 @@
+# Deploy na Netlify (repositório Git ou Netlify CLI).
+# Para arrastar e soltar (Netlify Drop), use a pasta dist: os arquivos _redirects e _headers
+# já vão dentro dela.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 precisa de Node 20.19+ ou 22.12+.
+  NODE_VERSION = "22"
