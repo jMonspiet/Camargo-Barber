@@ -24,7 +24,7 @@ export function HeroMobileBasePlane({
     <motion.div
       data-testid="hero-mobile-base-plane"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[34px] sm:h-[42px] lg:hidden will-change-transform"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[34px] sm:h-[42px] lg:hidden"
       initial={initialState}
       animate={targetState}
       transition={{

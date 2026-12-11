@@ -175,7 +175,7 @@ export function LocationSection({
       data-video-playing={isPlaying ? 'true' : 'false'}
       data-video-muted={isMuted ? 'true' : 'false'}
       data-video-user-paused={userPaused ? 'true' : 'false'}
-      className="relative w-full overflow-x-clip bg-[var(--studio-espresso)] pt-3 pb-14 text-[var(--studio-off-white)] sm:pt-5 sm:pb-16 lg:py-28 xl:py-32"
+      className="studio7-deferred-section relative w-full overflow-x-clip bg-[var(--studio-espresso)] pt-3 pb-14 text-[var(--studio-off-white)] sm:pt-5 sm:pb-16 lg:py-28 xl:py-32"
     >
       {/* Nuance sutil em Marrom Profundo harmonizando com a identidade da página */}
       <div
@@ -195,7 +195,7 @@ export function LocationSection({
             className="max-w-[530px]"
           >
             <motion.p
-              className="font-sans text-[clamp(0.8125rem,0.9vw,0.875rem)] font-medium tracking-[0.06em] text-[#C4A87E] will-change-transform"
+              className="font-sans text-[clamp(0.8125rem,0.9vw,0.875rem)] font-medium tracking-[0.06em] text-[#C4A87E]"
               initial={
                 prefersReducedMotion
                   ? { opacity: 1, y: 0 }
@@ -215,7 +215,7 @@ export function LocationSection({
             </motion.p>
 
             <motion.h2
-              className="mt-3.5 font-serif text-[clamp(1.85rem,7.8vw,2.45rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#F5EFE6] text-balance will-change-transform lg:mt-4 lg:text-[clamp(2.2rem,3.6vw,3.65rem)] lg:leading-[1.03]"
+              className="mt-3.5 font-serif text-[clamp(1.85rem,7.8vw,2.45rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#F5EFE6] text-balance lg:mt-4 lg:text-[clamp(2.2rem,3.6vw,3.65rem)] lg:leading-[1.03]"
               initial={
                 prefersReducedMotion
                   ? { opacity: 1, y: 0 }
@@ -238,7 +238,7 @@ export function LocationSection({
             </motion.h2>
 
             <motion.p
-              className="mt-4 max-w-[46ch] font-sans text-[15.5px] font-normal leading-[1.64] text-[#F5EFE6]/82 will-change-transform sm:text-[16.5px] lg:mt-6 lg:text-[clamp(1rem,1.2vw,1.15rem)] lg:leading-[1.68]"
+              className="mt-4 max-w-[46ch] font-sans text-[15.5px] font-normal leading-[1.64] text-[#F5EFE6]/82 sm:text-[16.5px] lg:mt-6 lg:text-[clamp(1rem,1.2vw,1.15rem)] lg:leading-[1.68]"
               initial={
                 prefersReducedMotion
                   ? { opacity: 1, y: 0 }
@@ -384,7 +384,7 @@ export function LocationSection({
                   onClick={handleTogglePlay}
                   className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-black/15 transition-colors duration-200 hover:bg-black/25"
                 >
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#F5EFE6]/30 bg-[#29211D]/85 text-[#F5EFE6] shadow-lg backdrop-blur-sm">
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#F5EFE6]/30 bg-[#29211D]/92 text-[#F5EFE6] shadow-lg">
                     {hasEnded ? (
                       <RotateCcw className="h-5 w-5" aria-hidden="true" />
                     ) : (
@@ -401,7 +401,7 @@ export function LocationSection({
                   data-testid="location-video-play-toggle"
                   aria-label={playButtonLabel}
                   onClick={handleTogglePlay}
-                  className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#F5EFE6]/20 bg-[#29211D]/80 px-3.5 font-sans text-[12px] font-medium tracking-[0.02em] text-[#F5EFE6] backdrop-blur-sm transition-colors hover:border-[#F5EFE6]/45 hover:bg-[#29211D]"
+                  className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#F5EFE6]/20 bg-[#29211D]/90 px-3.5 font-sans text-[12px] font-medium tracking-[0.02em] text-[#F5EFE6] transition-colors hover:border-[#F5EFE6]/45 hover:bg-[#29211D]"
                 >
                   {isPlaying ? (
                     <>
@@ -430,7 +430,7 @@ export function LocationSection({
                       : 'Silenciar áudio do vídeo de localização'
                   }
                   onClick={handleToggleMute}
-                  className="pointer-events-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[#F5EFE6]/20 bg-[#29211D]/80 px-3 font-sans text-[12px] font-medium text-[#F5EFE6] backdrop-blur-sm transition-colors hover:border-[#F5EFE6]/45 hover:bg-[#29211D]"
+                  className="pointer-events-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[#F5EFE6]/20 bg-[#29211D]/90 px-3 font-sans text-[12px] font-medium text-[#F5EFE6] transition-colors hover:border-[#F5EFE6]/45 hover:bg-[#29211D]"
                 >
                   {isMuted ? (
                     <>

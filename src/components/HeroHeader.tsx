@@ -4,6 +4,7 @@ import {
   EDITORIAL_EASE,
   HERO_REVEAL_TIMINGS_S,
 } from '../utils/loadingSequence';
+import { scrollToDeferredAnchor } from '../utils/deferredMount';
 import { STUDIO_COPY } from '../utils/studioConfig';
 import { BrandLogo } from './BrandLogo';
 
@@ -61,6 +62,12 @@ export function HeroHeader({
       {/* Acesso rápido secundário à localização (exclusivo mobile < 1024px) */}
       <a
         href="#como-chegar"
+        onClick={(event) => {
+          // A seção pode ainda não ter sido montada (montagem escalonada) e as seções no
+          // caminho só ganham altura real ao aparecer: rola por aqui, que garante o destino.
+          event.preventDefault();
+          scrollToDeferredAnchor('como-chegar');
+        }}
         data-testid="hero-mobile-directions-link"
         aria-label="Como chegar ao Studio 7 Barber"
         className="group relative z-10 inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-full border border-[#9A805D]/85 bg-transparent px-2.5 py-1 font-sans text-[11px] font-medium leading-none text-[#171715] whitespace-nowrap [-webkit-tap-highlight-color:transparent] transition-colors duration-200 hover:border-[#29211D] hover:bg-[#29211D]/5 active:bg-[#29211D]/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A805D] min-[360px]:min-h-[38px] min-[360px]:gap-1.5 min-[360px]:px-3 min-[360px]:text-[12px] min-[390px]:min-h-[40px] min-[390px]:px-3.5 min-[390px]:text-[12.5px] lg:hidden"

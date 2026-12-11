@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { EDITORIAL_EASE, LOADING_TIMINGS_MS } from '../utils/loadingSequence';
-import { STUDIO_ASSETS } from '../utils/studioConfig';
+import {
+  STUDIO_IMAGES,
+  STUDIO_IMAGE_SIZES,
+  type ResponsiveImage,
+} from '../utils/studioConfig';
 import { BrandLogo } from './BrandLogo';
 
 interface LoadingScreenProps {
@@ -9,14 +13,17 @@ interface LoadingScreenProps {
   onComplete: () => void;
 }
 
-function waitForImageReady(src: string): Promise<void> {
+/** Espera a mesma versão da imagem que a página vai usar (mesmo srcset/sizes), sem baixar outra. */
+function waitForImageReady(image: ResponsiveImage, sizes: string): Promise<void> {
   if (typeof Image === 'undefined') {
     return Promise.resolve();
   }
   return new Promise((resolve) => {
     const img = new Image();
     img.referrerPolicy = 'no-referrer';
-    img.src = src;
+    img.sizes = sizes;
+    img.srcset = image.srcSet;
+    img.src = image.src;
 
     if (img.complete) {
       if (typeof img.decode === 'function') {
@@ -73,8 +80,8 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
 
     Promise.all([
       fontsReady,
-      waitForImageReady(STUDIO_ASSETS.logo),
-      waitForImageReady(STUDIO_ASSETS.portraitTransparent),
+      waitForImageReady(STUDIO_IMAGES.logo, STUDIO_IMAGE_SIZES.logo),
+      waitForImageReady(STUDIO_IMAGES.portrait, STUDIO_IMAGE_SIZES.portrait),
     ]).then(() => {
       assetsDone = true;
       maybeExit();

@@ -1,4 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
+import { useIsDesktop } from '../utils/useIsDesktop';
 
 interface ContinuousDiagonalLayerProps {
   containerRef: RefObject<HTMLDivElement | null>;
@@ -8,73 +9,70 @@ interface ContinuousDiagonalLayerProps {
 
 interface LayoutMetrics {
   width: number;
-  heroHeight: number;
   section2Height: number;
   section3Height: number;
 }
 
+function borderBoxHeight(entry: ResizeObserverEntry): number {
+  const box = entry.borderBoxSize?.[0];
+  return box ? box.blockSize : entry.contentRect.height;
+}
+
+/**
+ * Fundo diagonal contínuo das seções "Cuidado" e "Precisão" (só desktop >= 1024px).
+ * As medidas vêm do ResizeObserver: nada de getBoundingClientRect nem de ouvir window.resize,
+ * que forçavam o layout da página inteira a cada resize (inclusive no celular, onde a camada nem aparece).
+ */
 export function ContinuousDiagonalLayer({
   containerRef,
   section2Selector = '[data-testid="service-care-section"]',
   section3Selector = '[data-testid="service-precision-section"]',
 }: ContinuousDiagonalLayerProps) {
+  const isDesktop = useIsDesktop();
   const [metrics, setMetrics] = useState<LayoutMetrics>(() => ({
     width: 1440,
-    heroHeight: 900,
     section2Height: 900,
     section3Height: 900,
   }));
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || typeof window === 'undefined') {
+    if (!isDesktop || !container || typeof ResizeObserver === 'undefined') {
       return;
     }
 
-    const measure = () => {
-      const heroEl = document.getElementById('hero-studio7');
-      const sec2El = container.querySelector<HTMLElement>(section2Selector);
-      const sec3El = container.querySelector<HTMLElement>(section3Selector);
+    const sec2El = container.querySelector<HTMLElement>(section2Selector);
+    const sec3El = container.querySelector<HTMLElement>(section3Selector);
 
-      const width = container.clientWidth || window.innerWidth || 1440;
-      const heroHeight =
-        heroEl?.getBoundingClientRect().height || window.innerHeight || 900;
-      const section2Height =
-        sec2El?.getBoundingClientRect().height || 900;
-      const section3Height =
-        sec3El?.getBoundingClientRect().height || 900;
-
+    const observer = new ResizeObserver((entries) => {
       setMetrics((prev) => {
+        let { width, section2Height, section3Height } = prev;
+        for (const entry of entries) {
+          if (entry.target === container) width = entry.contentRect.width || width;
+          else if (entry.target === sec2El) section2Height = borderBoxHeight(entry) || section2Height;
+          else if (entry.target === sec3El) section3Height = borderBoxHeight(entry) || section3Height;
+        }
         if (
           Math.abs(prev.width - width) < 0.5 &&
-          Math.abs(prev.heroHeight - heroHeight) < 0.5 &&
           Math.abs(prev.section2Height - section2Height) < 0.5 &&
           Math.abs(prev.section3Height - section3Height) < 0.5
         ) {
           return prev;
         }
-        return { width, heroHeight, section2Height, section3Height };
+        return { width, section2Height, section3Height };
       });
-    };
+    });
 
-    measure();
-
-    const observer = new ResizeObserver(measure);
     observer.observe(container);
-    const heroEl = document.getElementById('hero-studio7');
-    if (heroEl) observer.observe(heroEl);
-    const sec2El = container.querySelector(section2Selector);
     if (sec2El) observer.observe(sec2El);
-    const sec3El = container.querySelector(section3Selector);
     if (sec3El) observer.observe(sec3El);
 
-    window.addEventListener('resize', measure);
+    return () => observer.disconnect();
+  }, [containerRef, isDesktop, section2Selector, section3Selector]);
 
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', measure);
-    };
-  }, [containerRef, section2Selector, section3Selector]);
+  if (!isDesktop) {
+    return null;
+  }
 
   const width = Math.max(metrics.width, 1);
   const section2Height = Math.max(metrics.section2Height, 1);

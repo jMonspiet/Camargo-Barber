@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { EDITORIAL_EASE, LOADING_TIMINGS_MS } from '../utils/loadingSequence';
-import { STUDIO_ASSETS, STUDIO_COPY } from '../utils/studioConfig';
+import {
+  STUDIO_COPY,
+  STUDIO_IMAGES,
+  STUDIO_IMAGE_SIZES,
+} from '../utils/studioConfig';
 
 interface BrandLogoProps {
   variant?: 'static' | 'animated';
@@ -34,7 +38,9 @@ export function BrandLogo({
     return (
       <div className={`relative aspect-[1448/1086] select-none ${className}`}>
         <img
-          src={STUDIO_ASSETS.logo}
+          src={STUDIO_IMAGES.logo.src}
+          srcSet={STUDIO_IMAGES.logo.srcSet}
+          sizes={STUDIO_IMAGE_SIZES.logo}
           alt={STUDIO_COPY.logoAlt}
           width={1448}
           height={1086}
@@ -70,12 +76,14 @@ export function BrandLogo({
         }}
       >
         <img
-          src={STUDIO_ASSETS.logo}
+          src={STUDIO_IMAGES.logo.src}
+          srcSet={STUDIO_IMAGES.logo.srcSet}
+          sizes={STUDIO_IMAGE_SIZES.logo}
           alt=""
           aria-hidden="true"
           width={1448}
           height={1086}
-          decoding="sync"
+          decoding="async"
           fetchPriority="high"
           referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
@@ -98,12 +106,14 @@ export function BrandLogo({
         }}
       >
         <img
-          src={STUDIO_ASSETS.logo}
+          src={STUDIO_IMAGES.logo.src}
+          srcSet={STUDIO_IMAGES.logo.srcSet}
+          sizes={STUDIO_IMAGE_SIZES.logo}
           alt=""
           aria-hidden="true"
           width={1448}
           height={1086}
-          decoding="sync"
+          decoding="async"
           fetchPriority="high"
           referrerPolicy="no-referrer"
           className="h-full w-full object-contain pointer-events-none"
@@ -125,12 +135,14 @@ export function BrandLogo({
         }}
       >
         <img
-          src={STUDIO_ASSETS.logo}
+          src={STUDIO_IMAGES.logo.src}
+          srcSet={STUDIO_IMAGES.logo.srcSet}
+          sizes={STUDIO_IMAGE_SIZES.logo}
           alt=""
           aria-hidden="true"
           width={1448}
           height={1086}
-          decoding="sync"
+          decoding="async"
           fetchPriority="high"
           referrerPolicy="no-referrer"
           className="h-full w-full object-contain pointer-events-none"

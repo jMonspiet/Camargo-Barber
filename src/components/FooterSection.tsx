@@ -43,7 +43,7 @@ export function FooterSection({
       id="rodape-studio7"
       data-testid="site-footer"
       aria-label="Rodapé institucional do Studio 7 Barber"
-      className="relative w-full bg-[var(--studio-espresso)] text-[var(--studio-off-white)]"
+      className="studio7-deferred-section relative w-full bg-[var(--studio-espresso)] text-[var(--studio-off-white)]"
     >
       <div className="mx-auto w-full max-w-[1140px] px-5 pt-2 pb-[max(2.5rem,env(safe-area-inset-bottom))] min-[360px]:px-6 sm:px-10 md:pt-4 md:pb-11 lg:px-12">
         <div className="border-t border-[#9A805D]/18 pt-9 md:pt-11">

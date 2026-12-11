@@ -5,7 +5,11 @@ import {
   HERO_MOTION_PARAMS,
   HERO_REVEAL_TIMINGS_S,
 } from '../utils/loadingSequence';
-import { STUDIO_ASSETS, STUDIO_COPY } from '../utils/studioConfig';
+import {
+  STUDIO_COPY,
+  STUDIO_IMAGES,
+  STUDIO_IMAGE_SIZES,
+} from '../utils/studioConfig';
 
 interface HeroPortraitProps {
   isRevealed: boolean;
@@ -58,7 +62,9 @@ export function HeroPortrait({
           </div>
         ) : (
           <img
-            src={STUDIO_ASSETS.portraitTransparent}
+            src={STUDIO_IMAGES.portrait.src}
+            srcSet={STUDIO_IMAGES.portrait.srcSet}
+            sizes={STUDIO_IMAGE_SIZES.portrait}
             alt={STUDIO_COPY.portraitAlt}
             width={1122}
             height={1402}

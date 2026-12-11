@@ -22,14 +22,15 @@ function getEditorialLinkClasses(tone: EditorialCTAProps['tone']): string {
 
 export function BookingEditorialLink({
   tone = 'on-cream',
-}: Partial<EditorialCTAProps>) {
+  label = STUDIO_COPY.booking.cta,
+}: Partial<EditorialCTAProps> & { label?: string }) {
   return (
     <a
       href={STUDIO_LINKS.booking}
       {...EXTERNAL_LINK_ATTRS}
       className={getEditorialLinkClasses(tone)}
     >
-      <span>{STUDIO_COPY.booking.cta}</span>
+      <span>{label}</span>
       <ArrowUpRight
         aria-hidden="true"
         className="h-3.5 w-3.5 text-[#9A805D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

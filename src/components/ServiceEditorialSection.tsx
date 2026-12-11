@@ -5,6 +5,7 @@ import {
   SCROLL_REVEAL_PARAMS,
 } from '../utils/loadingSequence';
 import { useIsDesktop } from '../utils/useIsDesktop';
+import { STUDIO_IMAGE_SIZES } from '../utils/studioConfig';
 import { MobileDiagonalSeam } from './MobileEditorialTransitions';
 
 interface ServiceEditorialSectionProps {
@@ -19,6 +20,7 @@ interface ServiceEditorialSectionProps {
   headlineAccent: string;
   description: string;
   photoSrc: string;
+  photoSrcSet?: string;
   photoAlt: string;
   photoWidth: number;
   photoHeight: number;
@@ -38,6 +40,7 @@ export function ServiceEditorialSection({
   headlineAccent,
   description,
   photoSrc,
+  photoSrcSet,
   photoAlt,
   photoWidth,
   photoHeight,
@@ -182,7 +185,7 @@ export function ServiceEditorialSection({
           {/* 1. Identificação discreta (somente desktop >= 1024px) */}
           {isDesktop && (
             <motion.div
-              className={`${labelColClass} will-change-transform`}
+              className={`${labelColClass}`}
               initial={labelInitial}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewportConfig}
@@ -204,7 +207,7 @@ export function ServiceEditorialSection({
 
           {/* 2. Wrapper externo com overflow visível exclusivo para entrada no scroll */}
           <motion.figure
-            className={`${photoColClass} w-full overflow-visible ${photoWidthClass} will-change-transform`}
+            className={`${photoColClass} w-full overflow-visible ${photoWidthClass}`}
             initial={photoInitial}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportConfig}
@@ -232,6 +235,8 @@ export function ServiceEditorialSection({
               ) : (
                 <img
                   src={photoSrc}
+                  srcSet={photoSrcSet}
+                  sizes={STUDIO_IMAGE_SIZES.servicePhoto}
                   alt={photoAlt}
                   width={photoWidth}
                   height={photoHeight}
@@ -248,7 +253,7 @@ export function ServiceEditorialSection({
           {/* 3 & 4. Headline (Fraunces SemiBold + Italic) + Descrição (IBM Plex Sans Regular) */}
           <div className={`${copyColClass} ${copyWrapperWidthClass}`}>
             <motion.h2
-              className={`font-serif font-semibold text-balance will-change-transform ${headlineScaleClass} ${headlineLeadClass}`}
+              className={`font-serif font-semibold text-balance ${headlineScaleClass} ${headlineLeadClass}`}
               initial={headlineInitial}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewportConfig}
@@ -270,7 +275,7 @@ export function ServiceEditorialSection({
 
             <motion.p
               data-testid={`${testId}-description`}
-              className={`font-sans font-normal will-change-transform ${descriptionScaleClass} ${descriptionClass}`}
+              className={`font-sans font-normal ${descriptionScaleClass} ${descriptionClass}`}
               initial={descriptionInitial}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewportConfig}

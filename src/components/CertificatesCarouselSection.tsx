@@ -68,25 +68,29 @@ export function CertificatesCarouselSection({
   const recenterTimerRef = useRef<number | null>(null);
   const lastInputKeyboardRef = useRef<boolean>(false);
   const advanceRef = useRef<() => void>(() => {});
+  const dragFrameRef = useRef<number | null>(null);
+  const pendingDragOffsetRef = useRef<number>(0);
+
+  useEffect(
+    () => () => {
+      if (dragFrameRef.current !== null) window.cancelAnimationFrame(dragFrameRef.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     const stageEl = stageRef.current;
     if (!stageEl || typeof window === 'undefined') return;
 
-    const measure = () => {
-      const nextWidth = stageEl.clientWidth || 920;
+    // A largura vem do próprio ResizeObserver (sem ler clientWidth, que força layout síncrono,
+    // e sem ouvir window.resize, que no celular dispara a cada vez que a barra de endereço some).
+    const observer = new ResizeObserver(([entry]) => {
+      const nextWidth = entry?.contentRect.width || 920;
       setStageWidth((prev) => (Math.abs(prev - nextWidth) < 1 ? prev : nextWidth));
-    };
-
-    measure();
-    const observer = new ResizeObserver(measure);
+    });
     observer.observe(stageEl);
-    window.addEventListener('resize', measure);
 
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', measure);
-    };
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -173,13 +177,31 @@ export function CertificatesCarouselSection({
     });
   };
 
-  const isAutoplayPaused = shouldPauseAutoplay({
-    isHovered,
-    isDragging,
-    isKeyboardActive,
-    isTabHidden,
-    prefersReducedMotion,
-  });
+  // Autoplay só roda com o carrossel na tela (antes trocava de slide a cada 5s mesmo fora dela).
+  const [isInView, setIsInView] = useState<boolean>(false);
+  useEffect(() => {
+    const stageEl = stageRef.current;
+    if (!stageEl || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.15 },
+    );
+    observer.observe(stageEl);
+    return () => observer.disconnect();
+  }, []);
+
+  const isAutoplayPaused =
+    !isInView ||
+    shouldPauseAutoplay({
+      isHovered,
+      isDragging,
+      isKeyboardActive,
+      isTabHidden,
+      prefersReducedMotion,
+    });
 
   useEffect(() => {
     if (isAutoplayPaused || typeof window === 'undefined') {
@@ -261,7 +283,21 @@ export function CertificatesCarouselSection({
         event.currentTarget.setPointerCapture(event.pointerId);
       }
     }
-    setDragOffsetPx(deltaX);
+    // No máximo uma atualização por quadro: o pointermove dispara até 120x/s no celular.
+    pendingDragOffsetRef.current = deltaX;
+    if (dragFrameRef.current === null) {
+      dragFrameRef.current = window.requestAnimationFrame(() => {
+        dragFrameRef.current = null;
+        setDragOffsetPx(pendingDragOffsetRef.current);
+      });
+    }
+  };
+
+  const cancelDragFrame = () => {
+    if (dragFrameRef.current !== null) {
+      window.cancelAnimationFrame(dragFrameRef.current);
+      dragFrameRef.current = null;
+    }
   };
 
   const finishDrag = (event: PointerEvent<HTMLDivElement>) => {
@@ -274,6 +310,7 @@ export function CertificatesCarouselSection({
     const elapsedMs = Math.max(performance.now() - pointerStartTimeRef.current, 16);
     const velocityPxPerMs = deltaX / elapsedMs;
 
+    cancelDragFrame();
     setIsDragging(false);
     setDragOffsetPx(0);
     activePointerIdRef.current = null;
@@ -311,7 +348,7 @@ export function CertificatesCarouselSection({
   const transitionCss =
     isDragging || isInstantReset || prefersReducedMotion
       ? 'none'
-      : `transform ${CAROUSEL_MOTION.durationMs}ms ${CAROUSEL_MOTION.easingCss}, opacity ${CAROUSEL_MOTION.durationMs}ms ${CAROUSEL_MOTION.easingCss}, filter ${CAROUSEL_MOTION.durationMs}ms ${CAROUSEL_MOTION.easingCss}`;
+      : `transform ${CAROUSEL_MOTION.durationMs}ms ${CAROUSEL_MOTION.easingCss}, opacity ${CAROUSEL_MOTION.durationMs}ms ${CAROUSEL_MOTION.easingCss}`;
 
   const viewportConfig = { once: true, amount: 0.2 } as const;
 
@@ -327,7 +364,7 @@ export function CertificatesCarouselSection({
       aria-label="Formação e certificados do Studio 7 Barber"
       data-active-logical-index={normalizeLogicalIndex(virtualIndex, total)}
       data-autoplay-paused={isAutoplayPaused ? 'true' : 'false'}
-      className="relative w-full overflow-x-clip bg-[var(--studio-cream)] pt-3 pb-7 text-[var(--studio-ink)] sm:pt-5 sm:pb-10 lg:py-28 xl:py-32"
+      className="studio7-deferred-section relative w-full overflow-x-clip bg-[var(--studio-cream)] pt-3 pb-7 text-[var(--studio-ink)] sm:pt-5 sm:pb-10 lg:py-28 xl:py-32"
     >
       <div className="mx-auto w-full max-w-[1440px]">
         <div className="grid grid-cols-1 gap-y-6 sm:gap-y-8 lg:grid-cols-[minmax(0,365px)_minmax(0,1fr)] lg:items-center lg:gap-x-8 lg:gap-y-0 xl:grid-cols-[minmax(0,445px)_minmax(0,1fr)] xl:gap-x-12">
@@ -338,7 +375,7 @@ export function CertificatesCarouselSection({
           >
             {isDesktop && (
               <motion.p
-                className="font-sans text-[clamp(0.8125rem,0.9vw,0.875rem)] font-medium tracking-[0.06em] text-[#40342C]/80 will-change-transform"
+                className="font-sans text-[clamp(0.8125rem,0.9vw,0.875rem)] font-medium tracking-[0.06em] text-[#40342C]/80"
                 initial={
                   prefersReducedMotion
                     ? { opacity: 1, y: 0 }
@@ -359,7 +396,7 @@ export function CertificatesCarouselSection({
             )}
 
             <motion.h2
-              className="mt-0 font-serif text-[clamp(1.85rem,7.8vw,2.35rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#171715] text-balance will-change-transform lg:mt-4 lg:text-[clamp(2rem,2.75vw,3.1rem)] lg:leading-[1.04]"
+              className="mt-0 font-serif text-[clamp(1.85rem,7.8vw,2.35rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#171715] text-balance lg:mt-4 lg:text-[clamp(2rem,2.75vw,3.1rem)] lg:leading-[1.04]"
               initial={
                 prefersReducedMotion
                   ? { opacity: 1, y: 0 }
@@ -382,7 +419,7 @@ export function CertificatesCarouselSection({
             </motion.h2>
 
             <motion.p
-              className="mt-4 max-w-[38ch] font-sans text-[15.5px] font-normal leading-[1.64] text-[#40342C] will-change-transform sm:text-[16.5px] lg:mt-5 lg:text-[clamp(1rem,1.15vw,1.125rem)] lg:leading-[1.68]"
+              className="mt-4 max-w-[38ch] font-sans text-[15.5px] font-normal leading-[1.64] text-[#40342C] sm:text-[16.5px] lg:mt-5 lg:text-[clamp(1rem,1.15vw,1.125rem)] lg:leading-[1.68]"
               initial={
                 prefersReducedMotion
                   ? { opacity: 1, y: 0 }
@@ -452,14 +489,15 @@ export function CertificatesCarouselSection({
                       zIndex: visual.zIndex,
                     }}
                   >
+                    {/* Profundidade só com transform + opacity (baratos na GPU). O blur/saturate
+                        animado em 15 fotos grandes travava a rolagem e o arraste no celular. */}
                     <div
                       data-testid={`certificate-card-${idx}`}
-                      className="relative w-full will-change-[transform,opacity,filter]"
+                      className="relative w-full will-change-[transform,opacity]"
                       style={{
                         transform: `scale(${visual.scale})`,
                         transformOrigin: 'center center',
                         opacity: visual.opacity,
-                        filter: `blur(${visual.blurPx}px) saturate(${visual.saturate})`,
                         transition: transitionCss,
                       }}
                     >
@@ -483,11 +521,13 @@ export function CertificatesCarouselSection({
                           </div>
                         ) : (
                           <img
-                            src={cert.src}
+                            src={cert.image.src}
+                            srcSet={cert.image.srcSet}
+                            sizes={`${slideWidth}px`}
                             alt={cert.alt}
                             width={cert.width}
                             height={cert.height}
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
                             draggable={false}
                             referrerPolicy="no-referrer"
@@ -501,17 +541,22 @@ export function CertificatesCarouselSection({
                             className="pointer-events-none h-full w-full object-cover object-center select-none"
                           />
                         )}
+                        {/* Véu creme no lugar do saturate(): mesmo efeito de "fora de foco", só com opacity */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-[#EFE8DC]"
+                          style={{
+                            opacity: Number(((1 - visual.saturate) * 0.7).toFixed(3)),
+                            transition: transitionCss,
+                          }}
+                        />
                       </div>
 
                       {/* Legenda editorial: título do curso e data */}
                       <div
-                        className="mt-4 px-2 text-center select-none will-change-[opacity,filter]"
+                        className="mt-4 px-2 text-center select-none"
                         style={{
                           opacity: visual.textOpacity,
-                          filter:
-                            visual.textBlurPx > 0
-                              ? `blur(${visual.textBlurPx}px)`
-                              : 'none',
                           transition: transitionCss,
                         }}
                       >
@@ -549,7 +594,7 @@ export function CertificatesCarouselSection({
               onPointerDown={(event) => event.stopPropagation()}
               onClick={handlePrev}
               style={{ top: `${arrowTopPx}px` }}
-              className="absolute left-1.5 z-50 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#29211D]/18 bg-[#EFE8DC]/88 text-[#29211D] shadow-sm backdrop-blur-[4px] transition-all duration-300 hover:border-[#29211D] hover:bg-[#29211D] hover:text-[#F5EFE6] min-[360px]:left-2.5 sm:left-4 lg:opacity-60 lg:group-hover/carousel:opacity-100 lg:focus-visible:opacity-100"
+              className="absolute left-1.5 z-50 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#29211D]/18 bg-[#EFE8DC]/95 text-[#29211D] shadow-sm transition-all duration-300 hover:border-[#29211D] hover:bg-[#29211D] hover:text-[#F5EFE6] min-[360px]:left-2.5 sm:left-4 lg:opacity-60 lg:group-hover/carousel:opacity-100 lg:focus-visible:opacity-100"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -561,7 +606,7 @@ export function CertificatesCarouselSection({
               onPointerDown={(event) => event.stopPropagation()}
               onClick={handleNext}
               style={{ top: `${arrowTopPx}px` }}
-              className="absolute right-1.5 z-50 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#29211D]/18 bg-[#EFE8DC]/88 text-[#29211D] shadow-sm backdrop-blur-[4px] transition-all duration-300 hover:border-[#29211D] hover:bg-[#29211D] hover:text-[#F5EFE6] min-[360px]:right-2.5 sm:right-4 lg:opacity-60 lg:group-hover/carousel:opacity-100 lg:focus-visible:opacity-100"
+              className="absolute right-1.5 z-50 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#29211D]/18 bg-[#EFE8DC]/95 text-[#29211D] shadow-sm transition-all duration-300 hover:border-[#29211D] hover:bg-[#29211D] hover:text-[#F5EFE6] min-[360px]:right-2.5 sm:right-4 lg:opacity-60 lg:group-hover/carousel:opacity-100 lg:focus-visible:opacity-100"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>

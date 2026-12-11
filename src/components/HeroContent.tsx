@@ -47,7 +47,7 @@ export function MobileHeroBookingCta({
       {/* Bloco editorial centralizado verticalmente na superfície Espresso */}
       <motion.div
         data-testid="hero-mobile-editorial"
-        className="max-w-[49%] min-[360px]:max-w-[50%] min-[390px]:max-w-[50%] sm:max-w-[305px] will-change-transform"
+        className="max-w-[49%] min-[360px]:max-w-[50%] min-[390px]:max-w-[50%] sm:max-w-[305px]"
         initial={copyInitial}
         animate={copyTarget}
         transition={{
@@ -93,7 +93,7 @@ export function MobileHeroBookingCta({
             delay: prefersReducedMotion ? 0 : 0.48,
             ease: EDITORIAL_EASE,
           }}
-          className="w-full will-change-transform"
+          className="w-full"
         >
           <a
             href={STUDIO_LINKS.booking}
@@ -133,13 +133,13 @@ export function MobileHeroBookingCta({
             delay: prefersReducedMotion ? 0 : 0.6,
             ease: EDITORIAL_EASE,
           }}
-          className="w-[88%] will-change-transform"
+          className="w-[88%]"
         >
           <a
             href={STUDIO_LINKS.instagram}
             data-testid="hero-mobile-instagram-link"
             {...EXTERNAL_LINK_ATTRS}
-            className="group relative flex min-h-[45px] w-full items-center justify-between gap-2.5 rounded-full border border-[#EFE8DC]/65 bg-[#1F1815]/86 px-4 py-2.5 font-sans text-[#F5EFE6]/92 backdrop-blur-[6px] [-webkit-tap-highlight-color:transparent] transition-all duration-200 hover:border-[#F5EFE6] hover:bg-[#29211D] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#EFE8DC] min-[360px]:min-h-[47px] min-[390px]:px-5"
+            className="group relative flex min-h-[45px] w-full items-center justify-between gap-2.5 rounded-full border border-[#EFE8DC]/65 bg-[#1F1815]/92 px-4 py-2.5 font-sans text-[#F5EFE6]/92 [-webkit-tap-highlight-color:transparent] transition-all duration-200 hover:border-[#F5EFE6] hover:bg-[#29211D] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#EFE8DC] min-[360px]:min-h-[47px] min-[390px]:px-5"
           >
             <span className="flex items-center gap-2.5 min-w-0">
               <Instagram
@@ -181,7 +181,7 @@ export function BookingEditorialBlock({
   return (
     <motion.div
       data-testid="hero-booking-area"
-      className="flex max-w-[320px] flex-col items-start text-left lg:max-w-[300px] xl:max-w-[365px] will-change-transform"
+      className="flex max-w-[320px] flex-col items-start text-left lg:max-w-[300px] xl:max-w-[365px]"
       initial={initialState}
       animate={targetState}
       transition={{
@@ -226,7 +226,7 @@ export function InstagramEditorialBlock({
   return (
     <motion.div
       data-testid="hero-instagram-area"
-      className="flex max-w-[300px] flex-col items-start text-left lg:max-w-[280px] xl:max-w-[340px] will-change-transform"
+      className="flex max-w-[300px] flex-col items-start text-left lg:max-w-[280px] xl:max-w-[340px]"
       initial={initialState}
       animate={targetState}
       transition={{
