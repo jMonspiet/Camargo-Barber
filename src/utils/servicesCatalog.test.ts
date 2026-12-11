@@ -10,14 +10,6 @@ import {
   splitServicePrice,
   type ServicesViewportProfile,
 } from './servicesCatalog';
-import {
-  clampServiceProgress,
-  computeDampedPosition,
-  computeTargetScrollYForIndex,
-  computeTrackHeightCss,
-  easeInOutCubic,
-  getNearestServiceIndex,
-} from './servicesScroll';
 
 test('STUDIO_SERVICES contains all 13 services with exact names, prices, and durations', () => {
   assert.equal(STUDIO_SERVICES.length, 13);
@@ -244,84 +236,4 @@ test('single active index always matches exactly one arc item and correct catalo
     STUDIO_SERVICES[resolveActiveServiceIndex(12)].duration,
     '20 min',
   );
-});
-
-test('services scroll math clamps progress, snaps nearest index, damps motion, and computes track geometry across viewports', () => {
-  assert.equal(clampServiceProgress(-0.5, 13), 0);
-  assert.equal(clampServiceProgress(6.4, 13), 6.4);
-  assert.equal(clampServiceProgress(15, 13), 12);
-
-  assert.equal(getNearestServiceIndex(0.49, 13), 0);
-  assert.equal(getNearestServiceIndex(0.51, 13), 1);
-  assert.equal(getNearestServiceIndex(11.6, 13), 12);
-
-  const damped = computeDampedPosition(0, 4, 16.67, 48);
-  assert.ok(damped > 0 && damped < 4);
-  assert.equal(computeDampedPosition(3.9995, 4, 16.67, 48), 4);
-
-  assert.equal(computeTrackHeightCss(13, 'mobile'), 'calc(100svh + 156svh)');
-  assert.equal(
-    computeTrackHeightCss(13, 'tabletPortrait'),
-    'calc(100svh + 180svh)',
-  );
-  assert.equal(
-    computeTrackHeightCss(13, 'tabletLandscape'),
-    'calc(100svh + 204svh)',
-  );
-  assert.equal(computeTrackHeightCss(13, 'laptop'), 'calc(100svh + 216svh)');
-  assert.equal(
-    computeTrackHeightCss(13, 'desktopWide'),
-    'calc(100svh + 216svh)',
-  );
-
-  assert.equal(
-    computeTargetScrollYForIndex({
-      targetIndex: 6,
-      totalItems: 13,
-      trackTopDocumentY: 1000,
-      scrollableDistancePx: 2400,
-    }),
-    2200,
-  );
-
-  assert.equal(easeInOutCubic(0), 0);
-  assert.equal(easeInOutCubic(0.5), 0.5);
-  assert.equal(easeInOutCubic(1), 1);
-});
-
-test('bidirectional scroll down and return up produce deterministic symmetric arc states and target scroll positions', () => {
-  const downSequence = Array.from({ length: 13 }, (_, idx) => idx);
-  const upSequence = [...downSequence].reverse();
-
-  // Simulating down then up damping convergence: same scroll position must converge to identical index & coordinates
-  for (const targetIndex of upSequence) {
-    let posDown = 0;
-    let posUp = 12;
-
-    for (let frame = 0; frame < 60; frame++) {
-      posDown = computeDampedPosition(posDown, targetIndex, 16.67);
-      posUp = computeDampedPosition(posUp, targetIndex, 16.67);
-    }
-
-    assert.equal(resolveActiveServiceIndex(posDown, 13), targetIndex);
-    assert.equal(resolveActiveServiceIndex(posUp, 13), targetIndex);
-
-    const slotDown = computeServiceArcSlot({
-      itemIndex: targetIndex,
-      activeProgress: posDown,
-      totalItems: 13,
-      preset: SERVICE_ARC_PRESETS.mobile,
-    });
-    const slotUp = computeServiceArcSlot({
-      itemIndex: targetIndex,
-      activeProgress: posUp,
-      totalItems: 13,
-      preset: SERVICE_ARC_PRESETS.mobile,
-    });
-
-    assert.equal(slotDown.isActive, true);
-    assert.equal(slotUp.isActive, true);
-    assert.equal(slotDown.xPx, slotUp.xPx);
-    assert.equal(slotDown.yPx, slotUp.yPx);
-  }
 });

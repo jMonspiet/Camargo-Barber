@@ -10,6 +10,38 @@ export const STUDIO_ASSETS = {
   locationPoster: '/assets/aistudio/studio7_location_poster.jpg',
 } as const;
 
+/**
+ * Versões leves (WebP) das fotos, geradas a partir dos originais acima.
+ * O navegador escolhe a largura certa pela tela (srcset + sizes), em vez de
+ * baixar e decodificar PNGs de 1,5–2,5 MB.
+ */
+export interface ResponsiveImage {
+  src: string;
+  srcSet: string;
+}
+
+function optimizedImage(name: string, widths: readonly number[]): ResponsiveImage {
+  const url = (w: number) => `/assets/optimized/${name}-${w}.webp`;
+  return {
+    src: url(widths[widths.length - 1]),
+    srcSet: widths.map((w) => `${url(w)} ${w}w`).join(', '),
+  };
+}
+
+export const STUDIO_IMAGES = {
+  logo: optimizedImage('logo', [320, 640]),
+  portrait: optimizedImage('portrait', [560, 840, 1122]),
+  serviceCare: optimizedImage('service-care', [480, 960]),
+  servicePrecision: optimizedImage('service-precision', [480, 960]),
+} as const;
+
+/** Largura exibida de cada imagem (atributo sizes), igual em todos os lugares que a usam. */
+export const STUDIO_IMAGE_SIZES = {
+  logo: '320px',
+  portrait: '(min-width: 1024px) 74vh, (min-width: 640px) 480px, min(450px, 102vw)',
+  servicePhoto: '(min-width: 1280px) 485px, (min-width: 1024px) 440px, min(430px, 100vw)',
+} as const;
+
 export const STUDIO_LINKS = {
   booking: 'https://chat.inbarberapp.com/Studio7barber',
   instagram: 'https://www.instagram.com/_studio7barber/',
@@ -93,6 +125,7 @@ export const STUDIO_COPY = {
 export interface CertificateRecord {
   id: string;
   src: string;
+  image: ResponsiveImage;
   title: string;
   date: string;
   alt: string;
@@ -103,6 +136,7 @@ export interface CertificateRecord {
 export const STUDIO_CERTIFICATES: readonly CertificateRecord[] = [
   {
     id: 'barbeiro-profissional-2023',
+    image: optimizedImage('cert-barbeiro-profissional', [400, 800]),
     src: '/assets/aistudio/Certificado_de_Barbeiro_Profissional_37cfb3bf.png',
     title: 'Curso Barbeiro Profissional',
     date: '20 de maio de 2023',
@@ -112,6 +146,7 @@ export const STUDIO_CERTIFICATES: readonly CertificateRecord[] = [
   },
   {
     id: 'stop-barber-2024',
+    image: optimizedImage('cert-stop-barber', [400, 800]),
     src: '/assets/aistudio/Crach__Stop_Barber_2024_na_rua_9353d968.png',
     title: 'Stop Barber 2024',
     date: '11 de novembro de 2024',
@@ -121,6 +156,7 @@ export const STUDIO_CERTIFICATES: readonly CertificateRecord[] = [
   },
   {
     id: 'workshop-vintage-cut',
+    image: optimizedImage('cert-vintage-cut', [400, 800]),
     src: '/assets/aistudio/Workshop_de_Corte_Vintage_f2d187e3.png',
     title: 'Workshop Vintage Cut',
     date: 'A Arte da Barbearia Clássica · 2024',
@@ -130,6 +166,7 @@ export const STUDIO_CERTIFICATES: readonly CertificateRecord[] = [
   },
   {
     id: 'workshop-barbeiro-16h',
+    image: optimizedImage('cert-workshop-16h', [400, 800]),
     src: '/assets/aistudio/Celebra__o_de_Certificado_de_Barbeiro_79db06fa.png',
     title: 'Workshop de Barbeiro Profissional',
     date: 'Carga horária 16h · 2024',
@@ -139,6 +176,7 @@ export const STUDIO_CERTIFICATES: readonly CertificateRecord[] = [
   },
   {
     id: 'bardo-barbearia-profissional',
+    image: optimizedImage('cert-bardo', [400, 800]),
     src: '/assets/aistudio/Certificado_na_Barbearia_Cl_ssica_aa054b79.png',
     title: 'Barbearia Profissional — Bardô',
     date: 'Certificado de Conclusão · 2025',
