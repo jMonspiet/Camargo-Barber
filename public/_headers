@@ -1,0 +1,10 @@
+# Cache: JS/CSS do build têm hash no nome (nunca mudam); imagens e fontes por 30 dias.
+/assets/index-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/optimized/*
+  Cache-Control: public, max-age=2592000
+
+/fonts/*
+  Cache-Control: public, max-age=2592000
+  Access-Control-Allow-Origin: *
